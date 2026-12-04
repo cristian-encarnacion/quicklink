@@ -134,4 +134,4 @@ La clave se genera con `npx tauri signer generate`. Los paquetes actuales se ins
 
 ## Licencia
 
-Pendiente de definir.
+MIT licence
