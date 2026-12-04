@@ -1,5 +1,6 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useEffect, useState } from "react";
+import { t, type Lang } from "../lib/i18n";
 
 type Theme = "light" | "dark";
 
@@ -16,16 +17,18 @@ function applyTheme(theme: Theme | "system") {
   }
 }
 
-type Lang = "es" | "en";
+function applyLang(lang: Lang) {
+  document.documentElement.lang = lang;
+}
 
-export function TitleBar() {
+export function TitleBar({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const [mode, setMode] = useState<Theme | "system">("system");
-  const [lang, setLang] = useState<Lang>("es");
   const appWindow = getCurrentWindow();
 
   useEffect(() => {
     applyTheme(mode);
-  }, [mode]);
+    applyLang(lang);
+  }, [mode, lang]);
 
   const cycleTheme = () => {
     const resolved = mode === "system" ? systemTheme() : mode;
@@ -34,7 +37,7 @@ export function TitleBar() {
   };
 
   const cycleLang = () => {
-    setLang((prev) => (prev === "es" ? "en" : "es"));
+    setLang(lang === "es" ? "en" : "es");
   };
 
   return (
@@ -53,10 +56,10 @@ export function TitleBar() {
           type="button"
           className="titlebar-btn titlebar-btn-theme"
           onClick={cycleTheme}
-          aria-label="Cambiar tema"
-          title="Cambiar tema claro u oscuro"
+          aria-label={t(lang, "cambiar-tema")}
+          title={t(lang, "cambiar-tema-titulo")}
         >
-          Tema
+          {t(lang, "tema")}
         </button>
         <button
           type="button"
@@ -71,8 +74,8 @@ export function TitleBar() {
           type="button"
           className="titlebar-control titlebar-control--min"
           onClick={() => appWindow.minimize()}
-          aria-label="Minimizar ventana"
-          title="Minimizar"
+          aria-label={t(lang, "minimizar")}
+          title={t(lang, "minimizar")}
         >
           <span aria-hidden="true" />
         </button>
@@ -80,8 +83,8 @@ export function TitleBar() {
           type="button"
           className="titlebar-control titlebar-control--max"
           onClick={() => appWindow.toggleMaximize()}
-          aria-label="Maximizar o restaurar ventana"
-          title="Maximizar"
+          aria-label={t(lang, "maximizar")}
+          title={t(lang, "maximizar")}
         >
           <span aria-hidden="true" />
         </button>
@@ -89,8 +92,8 @@ export function TitleBar() {
           type="button"
           className="titlebar-control titlebar-control--close"
           onClick={() => appWindow.close()}
-          aria-label="Cerrar ventana"
-          title="Cerrar"
+          aria-label={t(lang, "cerrar")}
+          title={t(lang, "cerrar")}
         >
           <span aria-hidden="true" />
         </button>

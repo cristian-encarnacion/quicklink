@@ -134,13 +134,19 @@
   gap: 12px;
 }
 
-.app-header .search-container {
-  flex: 1;
-  max-width: 320px;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-actions .search-container {
+  flex: 0 0 auto;
+  max-width: 260px;
   margin: 0;
 }
 
-.app-header .search-container .field-input {
+.header-actions .search-container .field-input {
   width: 100%;
 }
 
@@ -343,6 +349,25 @@
   background: var(--accent-fill);
   border-color: var(--accent-fill);
   color: var(--on-accent);
+}
+
+.categoria-selector {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.categoria-selector select {
+  flex: 1;
+  min-width: 150px;
+}
+
+.categorias-actuales {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
 }
 
 .app-card-categories {

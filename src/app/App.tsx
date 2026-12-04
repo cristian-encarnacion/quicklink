@@ -13,6 +13,7 @@ import {
   confirmAction,
   type AppEntry,
 } from "../lib/ipc";
+import { t, type Lang } from "../lib/i18n";
 import { TitleBar } from "./TitleBar";
 import { useWindowFocus } from "./useWindowFocus";
 import "./app.css";
@@ -28,6 +29,7 @@ type EditState = {
 
 export function App() {
   const focused = useWindowFocus();
+  const [lang, setLang] = useState<Lang>("es");
   const [warning, setWarning] = useState<string | null>(null);
   const [apps, setApps] = useState<AppEntry[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -38,8 +40,9 @@ export function App() {
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
-  const [categoriasInput, setCategoriasInput] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [creatingCategory, setCreatingCategory] = useState(false);
+  const [newCategoryValue, setNewCategoryValue] = useState("");
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const editReturnFocusRef = useRef<HTMLElement | null>(null);
 
@@ -49,7 +52,7 @@ export function App() {
       setWarning(status.warning);
       setApps(items);
     } catch (e) {
-      setError(typeof e === "string" ? e : "No se pudo cargar la información.");
+      setError(t(lang, "error-cargar"));
     }
   };
 
@@ -78,7 +81,7 @@ export function App() {
     try {
       await openApp(id);
     } catch (e) {
-      setError(typeof e === "string" ? e : "No se pudo abrir la aplicación.");
+      setError(t(lang, "error-abrir"));
     } finally {
       setOpeningId(null);
     }
@@ -93,7 +96,7 @@ export function App() {
       await importApp(path);
       await load();
     } catch (e) {
-      setError(typeof e === "string" ? e : "No se pudo importar la aplicación.");
+      setError(t(lang, "error-importar"));
     } finally {
       setImporting(false);
     }
@@ -108,7 +111,7 @@ export function App() {
       await updateAppVersion(id, path);
       await load();
     } catch (e) {
-      setError(typeof e === "string" ? e : "No se pudo actualizar la versión.");
+      setError(t(lang, "error-actualizar-version"));
     } finally {
       setUpdatingId(null);
     }
@@ -117,8 +120,8 @@ export function App() {
   const handleDelete = async (app: AppEntry) => {
     setError(null);
     const confirmed = await confirmAction(
-      `¿Eliminar "${app.name}"? Se borrarán los archivos administrados.`,
-      "Eliminar aplicación",
+      t(lang, "confirm-eliminar", { app: app.name }),
+      t(lang, "confirm-eliminar-titulo"),
     );
     if (!confirmed) return;
     setDeletingId(app.id);
@@ -126,7 +129,7 @@ export function App() {
       await deleteApp(app.id);
       await load();
     } catch (e) {
-      setError(typeof e === "string" ? e : "No se pudo eliminar la aplicación.");
+      setError(t(lang, "error-eliminar"));
     } finally {
       setDeletingId(null);
     }
@@ -143,7 +146,8 @@ export function App() {
       iconAction: "keep",
       iconSourcePath: null,
     });
-    setCategoriasInput(app.categorias.join(", "));
+    setCreatingCategory(false);
+    setNewCategoryValue("");
   };
 
   useEffect(() => {
@@ -159,17 +163,14 @@ export function App() {
     setError(null);
     setSavingEdit(true);
     try {
-      const categorias = categoriasInput
-        .split(",")
-        .map((c) => c.trim())
-        .filter((c) => c.length > 0);
-      await updateAppCategories(editing.id, categorias);
+      await updateAppCategories(editing.id, editing.categorias);
       await updateApp(editing.id, editing.name, editing.iconAction, editing.iconSourcePath);
       setEditing(null);
-      setCategoriasInput("");
+      setCreatingCategory(false);
+      setNewCategoryValue("");
       await load();
     } catch (e) {
-      setError(typeof e === "string" ? e : "No se pudo guardar los cambios.");
+      setError(t(lang, "error-guardar"));
     } finally {
       setSavingEdit(false);
     }
@@ -182,25 +183,51 @@ export function App() {
     setEditing({ ...editing, iconAction: "set", iconSourcePath: path });
   };
 
+  const handleSelectCategory = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    if (!editing) return;
+    const val = e.target.value;
+    if (!val || editing.categorias.includes(val)) return;
+    setEditing({ ...editing, categorias: [...editing.categorias, val] });
+  };
+
+  const handleCreateCategory = () => {
+    if (!editing) return;
+    const val = newCategoryValue.trim();
+    if (!val || editing.categorias.includes(val)) {
+      setNewCategoryValue("");
+      return;
+    }
+    setEditing({ ...editing, categorias: [...editing.categorias, val] });
+    setNewCategoryValue("");
+    setCreatingCategory(false);
+  };
+
+  const handleToggleCreate = () => {
+    setCreatingCategory((prev) => !prev);
+    if (!creatingCategory) setNewCategoryValue("");
+  };
+
   return (
     <div className={focused ? "app-shell app-shell--focused" : "app-shell"}>
-      <TitleBar />
+      <TitleBar lang={lang} setLang={setLang} />
       <main className="app-main">
         <div className="app-header">
           <h1 className="app-title">QuickLink</h1>
-          <div className="search-container">
-            <input
-              id="search-apps"
-              className="field-input"
-              placeholder="Buscar por nombre o versión"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              aria-label="Buscar aplicaciones"
-            />
+          <div className="header-actions">
+            <div className="search-container">
+              <input
+                id="search-apps"
+                className="field-input"
+                placeholder={t(lang, "buscar-placeholder")}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                aria-label={t(lang, "buscar-aria")}
+              />
+            </div>
+            <button type="button" className="btn-primary" onClick={() => void handleImport()} disabled={importing}>
+              {importing ? t(lang, "importando") : t(lang, "importar")}
+            </button>
           </div>
-          <button type="button" className="btn-primary" onClick={() => void handleImport()} disabled={importing}>
-            {importing ? "Importando…" : "Importar"}
-          </button>
         </div>
         {warning ? (
           <p className="store-warning" role="status" aria-live="polite">
@@ -218,9 +245,9 @@ export function App() {
               type="button"
               className={`category-chip ${!selectedCategory ? "active" : ""}`}
               onClick={() => setSelectedCategory(null)}
-              aria-label="Filtrar por todas las categorías"
+              aria-label={t(lang, "filtrar-todas")}
             >
-              Todas
+              {t(lang, "todas")}
             </button>
             {allCategorias.map((cat) => (
               <button
@@ -230,7 +257,7 @@ export function App() {
                 onClick={() =>
                   setSelectedCategory(selectedCategory === cat ? null : cat)
                 }
-                aria-label={`Filtrar por ${cat}`}
+                aria-label={t(lang, "filtrar-categoria", { categoria: cat })}
               >
                 {cat}
               </button>
@@ -239,7 +266,9 @@ export function App() {
         ) : null}
         {filteredApps.length === 0 ? (
           <p className="app-empty">
-            No se encontraron aplicaciones{search ? ` con "${search}"` : ""}.
+            {search
+              ? t(lang, "no-results", { busqueda: search })
+              : t(lang, "no-apps")}
           </p>
         ) : (
           <ul className="app-list">
@@ -264,35 +293,35 @@ export function App() {
                     className="btn-secondary"
                     onClick={() => void handleUpdateVersion(app.id)}
                     disabled={updatingId === app.id}
-                    aria-label={`Actualizar versión de ${app.name}`}
+                    aria-label={t(lang, "actualizar-version", { app: app.name })}
                   >
-                    {updatingId === app.id ? "Actualizando…" : "Actualizar"}
+                    {updatingId === app.id ? t(lang, "actualizando") : t(lang, "actualizar")}
                   </button>
                   <button
                     type="button"
                     className="btn-secondary"
                     onClick={(e) => openEdit(app, e.currentTarget)}
-                    aria-label={`Editar ${app.name}`}
+                    aria-label={t(lang, "editar-app", { app: app.name })}
                   >
-                    Editar
+                    {t(lang, "editar")}
                   </button>
                   <button
                     type="button"
                     className="btn-secondary"
                     onClick={() => void handleDelete(app)}
                     disabled={deletingId === app.id}
-                    aria-label={`Eliminar ${app.name}`}
+                    aria-label={t(lang, "eliminar-app", { app: app.name })}
                   >
-                    {deletingId === app.id ? "Eliminando…" : "Eliminar"}
+                    {deletingId === app.id ? t(lang, "eliminando") : t(lang, "eliminar")}
                   </button>
                   <button
                     type="button"
                     className="btn-primary"
                     onClick={() => void handleOpen(app.id)}
                     disabled={openingId === app.id}
-                    aria-label={`Abrir ${app.name}`}
+                    aria-label={t(lang, "abrir-app", { app: app.name })}
                   >
-                    {openingId === app.id ? "Abriendo…" : "Abrir"}
+                    {openingId === app.id ? t(lang, "abriendo") : t(lang, "abrir")}
                   </button>
                 </div>
               </li>
@@ -310,9 +339,9 @@ export function App() {
           }}
         >
           <div className="modal" role="dialog" aria-modal="true" aria-labelledby="edit-title">
-            <h2 id="edit-title" className="modal-title">Editar aplicación</h2>
+            <h2 id="edit-title" className="modal-title">{t(lang, "editar-aplicacion")}</h2>
             <label className="field" htmlFor="edit-name">
-              <span className="field-label">Nombre</span>
+              <span className="field-label">{t(lang, "nombre")}</span>
               <input
                 id="edit-name"
                 ref={nameInputRef}
@@ -323,22 +352,86 @@ export function App() {
             </label>
             <div className="field">
               <label className="field-label" htmlFor="edit-categorias">
-                Categorías
+                {t(lang, "categorias")}
               </label>
-              <input
-                id="edit-categorias"
-                className="field-input"
-                value={categoriasInput}
-                placeholder="trabajo, utilidad, entretenimiento"
-                onChange={(e) => setCategoriasInput(e.target.value)}
-              />
+              <div className="categoria-selector">
+                <select
+                  id="edit-categorias"
+                  className="field-input"
+                  value=""
+                  onChange={handleSelectCategory}
+                >
+                  <option value="">{t(lang, "seleccionar-categoria")}</option>
+                  {allCategorias.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+                {creatingCategory ? (
+                  <>
+                    <input
+                      id="edit-nueva-categoria"
+                      className="field-input"
+                      value={newCategoryValue}
+                      placeholder={t(lang, "nueva-categoria-placeholder")}
+                      onChange={(e) => setNewCategoryValue(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") handleCreateCategory();
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={handleCreateCategory}
+                      disabled={!newCategoryValue.trim()}
+                    >
+                      {t(lang, "crear")}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={handleToggleCreate}
+                    >
+                      {t(lang, "cancelar")}
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={handleToggleCreate}
+                  >
+                    {t(lang, "crear-categoria")}
+                  </button>
+                )}
+              </div>
+              {editing.categorias.length > 0 ? (
+                <div className="categorias-actuales">
+                  {editing.categorias.map((cat) => (
+                    <span
+                      key={cat}
+                      className="category-tag"
+                      onClick={() => {
+                        if (!editing) return;
+                        setEditing({
+                          ...editing,
+                          categorias: editing.categorias.filter((c) => c !== cat),
+                        });
+                      }}
+                    >
+                      {cat}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
               <p className="field-hint" aria-live="polite">
-                Separa las categorías con comas.
+                {t(lang, "categorias-hint")}
               </p>
             </div>
             {editing.version_historial.length > 0 ? (
               <div className="field">
-                <span className="field-label">Historial de versiones</span>
+                <span className="field-label">{t(lang, "version-historial")}</span>
                 <div className="version-historial">
                   {editing.version_historial.map((v) => (
                     <span key={v} className="version-tag">
@@ -347,39 +440,38 @@ export function App() {
                   ))}
                 </div>
                 <p className="field-hint" aria-live="polite">
-                  Versiones previamente instaladas. La versión actual no se
-                  incluye en esta lista.
+                  {t(lang, "version-historial-hint")}
                 </p>
               </div>
             ) : null}
             <div className="field">
-              <span className="field-label" id="edit-icon-label">Ícono</span>
+              <span className="field-label" id="edit-icon-label">{t(lang, "icono")}</span>
               <div className="icon-actions" aria-labelledby="edit-icon-label">
                 <button type="button" className="btn-secondary" onClick={() => void chooseIcon()}>
-                  Elegir ícono
+                  {t(lang, "elegir-icono")}
                 </button>
                 <button
                   type="button"
                   className="btn-secondary"
                   onClick={() => setEditing({ ...editing, iconAction: "reset", iconSourcePath: null })}
                 >
-                  Restablecer predeterminado
+                  {t(lang, "restablecer-predeterminado")}
                 </button>
               </div>
               <p className="field-hint" aria-live="polite">
                 {editing.iconAction === "set" && editing.iconSourcePath
-                  ? `Seleccionado: ${editing.iconSourcePath}`
+                  ? t(lang, "seleccionado", { path: editing.iconSourcePath })
                   : editing.iconAction === "reset"
-                    ? "Se restablecerá al ícono predeterminado al guardar."
-                    : "Sin cambios en el ícono."}
+                    ? t(lang, "restablecer-al-guardar")
+                    : t(lang, "sin-cambios-icono")}
               </p>
             </div>
             <div className="modal-actions">
               <button type="button" className="btn-secondary" onClick={() => setEditing(null)} disabled={savingEdit}>
-                Cancelar
+                {t(lang, "cancelar")}
               </button>
               <button type="button" className="btn-primary" onClick={() => void saveEdit()} disabled={savingEdit}>
-                {savingEdit ? "Guardando…" : "Guardar"}
+                {savingEdit ? t(lang, "guardando") : t(lang, "guardar")}
               </button>
             </div>
           </div>
