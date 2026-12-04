@@ -13,6 +13,7 @@ export interface AppEntry {
   version: string | null;
   icon_path: string | null;
   categorias: string[];
+  version_historial: string[];
   appimage_path: string;
   desktop_path: string;
   script_path: string;

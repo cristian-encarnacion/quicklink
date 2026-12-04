@@ -163,6 +163,7 @@ mod tests {
                 startup_wm_class: Some("AppUno".into()),
                 checksum: None,
                 categorias: vec![],
+                version_historial: vec![],
                 appimage_path: "/home/u/Applications/app1.AppImage".into(),
                 desktop_path: "/home/u/.local/share/applications/quicklink-app1.desktop".into(),
                 script_path: "/home/u/.config/quicklink/bin/app1.sh".into(),

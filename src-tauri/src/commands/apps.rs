@@ -199,6 +199,7 @@ pub fn import_app(source_path: String) -> Result<AppEntry, String> {
         startup_wm_class: meta.startup_wm_class,
         checksum: Some(checksum),
         categorias: vec![],
+        version_historial: vec![],
         appimage_path: managed_appimage.to_string_lossy().to_string(),
         desktop_path: desktop_path.to_string_lossy().to_string(),
         script_path: script_path.to_string_lossy().to_string(),
@@ -339,6 +340,13 @@ pub fn update_app_version(id: String, source_path: String) -> Result<AppEntry, S
 
     // Recalcula el checksum del nuevo AppImage para futuras verificaciones de integridad.
     let new_checksum = integrity::sha256_file(&managed_appimage).map_err(|e| e.to_string())?;
+
+    // Guarda la versión actual en el historial antes de reemplazar.
+    if let Some(v) = &entry.version {
+        if !entry.version_historial.contains(v) {
+            entry.version_historial.push(v.clone());
+        }
+    }
 
     // Update version and window class from the new AppImage, but keep personalized name and icon.
     let meta = metadata::extract_metadata(&managed_appimage);

@@ -17,11 +17,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 - `src-tauri/src/store/schema.rs`: campo `checksum` en `AppEntry`.
 - `src-tauri/Cargo.toml`: dependencia `sha2` para criptografía de hashes.
 - `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`, `src-tauri/src/lib.rs`: `tauri-plugin-updater` v2 configurado con comando `check_for_update` para auto-updates firmados (se activa con `TAURI_SIGNING_PRIVATE_KEY` y canal de publicación).
-- `src-tauri/src/store/schema.rs`: campo `categorias` en `AppEntry`.
-- `src-tauri/src/commands/apps.rs`: comando `update_app_categories` para actualizar etiquetas de una aplicación.
-- `src-tauri/src/store/mod.rs`: test actualizado con `categorias`.
-- `src/lib/ipc.ts`: `categorias` en `AppEntry` y función `updateAppCategories`.
-- `src/app/App.tsx`, `src/app/app.css`: campo de categorías en el modal de edición, visualización de etiquetas en tarjetas, filtrado por categoría en la búsqueda.
+- `src-tauri/src/store/schema.rs`: campo `categorias` y `version_historial` en `AppEntry`.
+- `src-tauri/src/commands/apps.rs`: comando `update_app_categories`; `update_app_version` guarda la versión anterior en `version_historial` antes de reemplazar.
+- `src-tauri/src/store/mod.rs`: test actualizado con `categorias` y `version_historial`.
+- `src/lib/ipc.ts`: `categorias` y `version_historial` en `AppEntry`.
+- `src/app/App.tsx`, `src/app/app.css`: campo de categorías y visualización de historial de versiones en el modal de edición; etiquetas en tarjetas; filtrado por categoría.
 
 ### Cambiado
 

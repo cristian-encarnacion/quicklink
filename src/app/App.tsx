@@ -21,6 +21,7 @@ type EditState = {
   id: string;
   name: string;
   categorias: string[];
+  version_historial: string[];
   iconAction: "keep" | "reset" | "set";
   iconSourcePath: string | null;
 };
@@ -131,6 +132,7 @@ export function App() {
       id: app.id,
       name: app.name,
       categorias: app.categorias,
+      version_historial: app.version_historial,
       iconAction: "keep",
       iconSourcePath: null,
     });
@@ -304,6 +306,22 @@ export function App() {
                 Separa las categorías con comas.
               </p>
             </div>
+            {editing.version_historial.length > 0 ? (
+              <div className="field">
+                <span className="field-label">Historial de versiones</span>
+                <div className="version-historial">
+                  {editing.version_historial.map((v) => (
+                    <span key={v} className="version-tag">
+                      {v}
+                    </span>
+                  ))}
+                </div>
+                <p className="field-hint" aria-live="polite">
+                  Versiones previamente instaladas. La versión actual no se
+                  incluye en esta lista.
+                </p>
+              </div>
+            ) : null}
             <div className="field">
               <span className="field-label" id="edit-icon-label">Ícono</span>
               <div className="icon-actions" aria-labelledby="edit-icon-label">
