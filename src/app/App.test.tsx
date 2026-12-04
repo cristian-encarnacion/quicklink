@@ -65,18 +65,14 @@ describe("App", () => {
   it("muestra mensaje cuando no hay aplicaciones importadas", async () => {
     render(<App />);
     await waitFor(() =>
-      expect(
-        screen.getByText("No hay aplicaciones importadas todavía.")
-      ).toBeInTheDocument()
+      expect(screen.getByText("No se encontraron aplicaciones.")).not.toBeNull()
     );
   });
 
   it("muestra el botón Importar", async () => {
     render(<App />);
     await waitFor(() =>
-      expect(
-        screen.getByRole("button", { name: /Importar/ })
-      ).toBeInTheDocument()
+      expect(screen.getByRole("button", { name: /Importar/ })).not.toBeNull()
     );
   });
 
@@ -84,7 +80,7 @@ describe("App", () => {
     mockPickAppImage.mockResolvedValue("/ruta/app.AppImage");
     render(<App />);
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: /Importar/ })).toBeInTheDocument()
+      expect(screen.getByRole("button", { name: /Importar/ })).not.toBeNull()
     );
     fireEvent.click(screen.getByRole("button", { name: /Importar/ }));
     await waitFor(() => expect(mockPickAppImage).toHaveBeenCalled());
@@ -97,7 +93,7 @@ describe("App", () => {
     mockGetStoreStatus.mockResolvedValue({ warning: "Registro dañado" });
     render(<App />);
     await waitFor(() =>
-      expect(screen.getByText(/Registro dañado/)).toBeInTheDocument()
+      expect(screen.getByText(/Registro dañado/)).not.toBeNull()
     );
   });
 
@@ -115,11 +111,79 @@ describe("App", () => {
     ]);
     render(<App />);
     await waitFor(() =>
-      expect(screen.getByText("App de prueba")).toBeInTheDocument()
+      expect(screen.getByText("App de prueba")).not.toBeNull()
     );
-    expect(screen.getByText("1.0.0")).toBeInTheDocument();
+    expect(screen.getByText("1.0.0")).not.toBeNull();
     expect(
       screen.getByRole("button", { name: /Abrir App de prueba/ })
-    ).toBeInTheDocument();
+    ).not.toBeNull();
+  });
+
+  it("filtra aplicaciones por nombre al buscar", async () => {
+    mockListApps.mockResolvedValue([
+      {
+        id: "app1",
+        name: "Calculadora",
+        version: "1.0.0",
+        icon_path: null,
+        appimage_path: "/home/u/Applications/app1.AppImage",
+        desktop_path: "/home/u/.local/share/applications/quicklink-app1.desktop",
+        script_path: "/home/u/.config/quicklink/bin/app1.sh",
+      },
+      {
+        id: "app2",
+        name: "Editor de Texto",
+        version: "2.0.0",
+        icon_path: null,
+        appimage_path: "/home/u/Applications/app2.AppImage",
+        desktop_path: "/home/u/.local/share/applications/quicklink-app2.desktop",
+        script_path: "/home/u/.config/quicklink/bin/app2.sh",
+      },
+    ]);
+    render(<App />);
+    await waitFor(() =>
+      expect(screen.getByText("Calculadora")).not.toBeNull()
+    );
+    expect(screen.getByText("Editor de Texto")).not.toBeNull();
+
+    const searchInput = screen.getByLabelText("Buscar aplicaciones");
+    fireEvent.input(searchInput, { target: { value: "Calculadora" } });
+
+    await waitFor(() =>
+      expect(screen.queryByText("Editor de Texto")).toBeNull()
+    );
+    expect(screen.getByText("Calculadora")).not.toBeNull();
+  });
+
+  it("filtra aplicaciones por versión al buscar", async () => {
+    mockListApps.mockResolvedValue([
+      {
+        id: "app1",
+        name: "Calculadora",
+        version: "1.0.0",
+        icon_path: null,
+        appimage_path: "/home/u/Applications/app1.AppImage",
+        desktop_path: "/home/u/.local/share/applications/quicklink-app1.desktop",
+        script_path: "/home/u/.config/quicklink/bin/app1.sh",
+      },
+      {
+        id: "app2",
+        name: "Editor de Texto",
+        version: "2.0.0",
+        icon_path: null,
+        appimage_path: "/home/u/Applications/app2.AppImage",
+        desktop_path: "/home/u/.local/share/applications/quicklink-app2.desktop",
+        script_path: "/home/u/.config/quicklink/bin/app2.sh",
+      },
+    ]);
+    render(<App />);
+
+    const searchInput = screen.getByLabelText("Buscar aplicaciones");
+    fireEvent.input(searchInput, { target: { value: "2.0.0" } });
+
+    await waitFor(() =>
+      expect(screen.queryByText("Calculadora")).toBeNull()
+    );
+    expect(screen.getByText("Editor de Texto")).not.toBeNull();
   });
 });

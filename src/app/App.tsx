@@ -34,6 +34,7 @@ export function App() {
   const [savingEdit, setSavingEdit] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const editReturnFocusRef = useRef<HTMLElement | null>(null);
 
@@ -46,6 +47,14 @@ export function App() {
       setError(typeof e === "string" ? e : "No se pudo cargar la información.");
     }
   };
+
+  const filteredApps = apps.filter((app) => {
+    const term = search.toLowerCase();
+    return (
+      app.name.toLowerCase().includes(term) ||
+      (app.version?.toLowerCase().includes(term) ?? false)
+    );
+  });
 
   useEffect(() => {
     void load();
@@ -167,11 +176,25 @@ export function App() {
             {error}
           </p>
         ) : null}
-        {apps.length === 0 ? (
-          <p className="app-empty">No hay aplicaciones importadas todavía.</p>
+        <div className="search-container">
+          <label className="field-label" htmlFor="search-apps">
+            Buscar aplicaciones
+          </label>
+          <input
+            id="search-apps"
+            className="field-input"
+            placeholder="Buscar por nombre o versión"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+        {filteredApps.length === 0 ? (
+          <p className="app-empty">
+            No se encontraron aplicaciones{search ? ` con "${search}"` : ""}.
+          </p>
         ) : (
           <ul className="app-list">
-            {apps.map((app) => (
+            {filteredApps.map((app) => (
               <li key={app.id} className="app-card">
                 <div className="app-card-info">
                   <span className="app-card-name">{app.name}</span>

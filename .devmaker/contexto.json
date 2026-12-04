@@ -1,0 +1,10 @@
+{
+  "designSystemHabilitado": true,
+  "skillsHabilitadas": true,
+  "reglasHabilitadas": true,
+  "designSystemsDeshabilitados": [
+    "monocromo-tecnico.md"
+  ],
+  "skillsDeshabilitadas": [],
+  "reglasDeshabilitadas": []
+}

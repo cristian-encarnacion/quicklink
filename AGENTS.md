@@ -1,53 +1,42 @@
-# Contexto del proyecto (QuickLink)
+# Contexto del proyecto (Dev Maker)
+
+> Generado automáticamente desde `.devmaker/`. Consulta archivos individuales bajo demanda según la tarea.
 
 ## Proyecto
 - **Nombre:** quicklink
 - **Estado:** activo
-- **Versión:** 1.0.0
-- **Descripción:** Gestor de AppImages para Linux (Tauri 2 + React + TypeScript + Vite)
 
-## Reglas del proyecto
+## Recursos en `.devmaker/` (carga bajo demanda)
+Si necesitas detalle de una regla, skill o design system, lee su archivo en `.devmaker/` o consulta el MCP `dev-maker` únicamente cuando la tarea lo requiera.
 
-| Regla | Descripción |
-|-------|-------------|
-| `.gitignore` | Creado en la raíz. Ignora `node_modules/`, `dist/`, `src-tauri/target/`, `src-tauri/gen/`, `.env`, paquetes `.rpm`/`.deb`/`.AppImage`, y archivos de IDE/OS. |
-| Ramas | Cada cambio (feat, fix, refactor, docs, chore) se hace en una rama aparte. Nunca se trabaja directamente sobre `main`. |
-| Commits | Un cambio lógico por commit. Añadir archivos por nombre (`git add archivo`) y hacer `git commit`. |
-| Versión | La versión vive en `package.json` y se sincroniza con `Cargo.toml` vía `scripts/sync-version.mjs`. Cambiarla con `npm version <nueva>`. |
-| Gestor de paquetes | El proyecto usa `npm` (no mezclar con pnpm o yarn). |
+### Reglas activas (`.devmaker/reglas/`)
+- `archivo-gitignore.md` — Si el proyecto no tiene .gitignore, créalo antes del primer commit, adaptado al tipo de proyecto. Incluye siempre los secretos (.env), la...
+- `crear-tarea.md` — Cada cambio o planificación que siga un plan debe crear una tarea con el MCP de dev-maker antes de empezar. La tarea describe el cambio o...
+- `dependencias-y-versiones.md` — Usa pnpm como gestor de paquetes por defecto. No mezcles gestores: si el proyecto ya usa npm o yarn, respeta su lockfile y no introduzcas...
+- `jerarquia-de-instrucciones.md` — Si dos instrucciones se contradicen, aplicar este orden:
+- `operaciones-sensibles.md` — Antes de ejecutar una operación sensible, pide confirmación explícita al usuario. No la ejecutes por iniciativa propia aunque parezca par...
+- `ramas.md` — Cada cambio, sea feat, fix, refactor, docs, chore u otro, debe hacerse en una rama aparte. Nunca se trabaja directamente sobre main.
+- `un-commit-por-cambio-logico.md` — Cada funcionalidad o cambio lógico va en su propio commit. Añade los archivos por nombre (git add archivo) y confirma con git commit.
+- `versionado.md` — Cada cambio debe ajustar la versión en el archivo de versión del stack del proyecto (package.json, Cargo.toml, pyproject.toml u otro) seg...
 
-## Estructura del proyecto
+### Skills activas (`.devmaker/skills/`)
+- `buenas-practicas.md` — Reglas de código limpio para cualquier proyecto: archivos y funciones pequeños, una responsabilidad por archivo, nombres claros y sin sob...
+- `convenciones-proyecto.md` — Convenciones transversales para cualquier proyecto: no introducir código legacy, mantener código legible y modular, usar pnpm y versiones...
+- `despliegue.md` — Reglas para llevar código a entornos de prueba y producción: configuración y secretos por entorno, integración continua, despliegues reve...
+- `documentacion.md` — Reglas para documentar proyectos de software: README, CHANGELOG, comentarios de código, decisiones de arquitectura y archivos para agente...
+- `git-github.md` — Reglas de Git y GitHub: commits, ramas, pull requests, .gitignore, versionado, releases y GitHub Actions. Usar al hacer commit, crear ram...
+- `pruebas.md` — Estrategia y reglas de pruebas automáticas: qué probar, cómo organizarlas y cuándo escribirlas. Usar al añadir funcionalidad, corregir un...
+- `revision-final.md` — Lista de verificación antes de dar un trabajo por terminado, hacer commit o abrir un pull request: cambios enfocados, tamaño y estructura...
+- `seguridad.md` — Reglas y revisión de seguridad al escribir o revisar código: secretos, validación de entradas, rutas y comandos, dependencias y referenci...
+- `sistema-diseno.md` — Reglas para crear y mantener un sistema de diseño: tokens, componentes compartidos, temas, versionado y documentación. Usar al definir co...
 
-- `src/`: interfaz (React + TypeScript + Vite)
-  - `app/`: arranque y componentes base (`App.tsx`, `TitleBar.tsx`, `useWindowFocus.ts`, `app.css`)
-  - `lib/ipc.ts`: único lugar que llama a `invoke`; expone funciones tipadas
-  - `styles/tokens.css`: tokens de estilo (Kivora TC)
-  - `main.tsx`: punto de entrada de React
-  - `vite-env.d.ts`: tipos de Vite
-- `src-tauri/`: backend en Rust y configuración de Tauri
-  - `src/`: comandos, servicios, store, plataforma
-  - `capabilities/`: capacidades de Tauri
-  - `icons/`: íconos de la aplicación
-  - `tauri.conf.json`: configuración de Tauri (lee versión de `package.json`)
-  - `Cargo.toml`: manifiesto Rust (versión sincronizada con `package.json`)
-- `scripts/`: utilidades de build y empaquetado
-  - `sync-version.mjs`: sincroniza versión entre `package.json` y `Cargo.toml`
-  - `postinstall-linux.sh`: postinstalación para .rpm/.deb
-  - `inject-deb-postinst.sh`: inyecta postinst al .deb tras el build
-- `docs/`: documentación
-  - `arquitectura.md`: mapa de módulos y flujos
-  - `decisiones/`: ADR (0001-0004)
-- `index.html`, `README.md`, `CHANGELOG.md`, `AGENTS.md`, `LICENSE`
+### Design Systems activos (`.devmaker/design-systems/`)
+- `kivora-tc.md` — Base: sistema Kivora TC y maqueta "Escritorio Fedora Kivora". Aplica a web, escritorio, móvil y CLI.
 
-## Flujo de trabajo
+- **Diagramas** (`.devmaker/diagramas/`, MCP `diagramas_listar` / `diagrama_obtener`): `principal` (Diagrama principal).
 
-1. Crea una rama aparte para cada cambio.
-2. Modifica el código siguiendo las reglas anteriores.
-3. Actualiza la documentación afectada (`README.md`, `CHANGELOG.md`, `docs/`).
-4. Bumpa la versión si corresponde (`npm version <nueva>`).
-5. Commit con los archivos afectados.
-6. Abre un pull request hacia `main`.
-
-## Límite estricto
-
-Trabaja solo dentro de este proyecto. No accedas a archivos internos de Dev Maker (`crates/*`, `src-tauri/*` del servidor dev-maker, `dev-maker.db`).
+## Flujo de trabajo en Dev Maker
+- **Trabajo directo en el proyecto:** trabaja dentro de la carpeta actual; no crees worktrees ni ramas paralelas.
+- **Modularidad y buenas prácticas:** mantén archivos pequeños (máximo 300-400 líneas), aplica responsabilidad única (SOLID), evita tipos opacos y añade pruebas al modificar contratos.
+- **MCP `dev-maker`:** usa sus herramientas para tareas, diagramas, BD, reglas, skills y diseño; no simules herramientas inexistentes.
+- **Límite estricto:** trabaja solo dentro de este proyecto. Prohibido leer/modificar/invocar código o datos internos de Dev Maker (`crates/*`, `src-tauri/*`, `src/*`, `dev-maker.db`).
