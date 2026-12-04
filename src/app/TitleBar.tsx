@@ -16,8 +16,11 @@ function applyTheme(theme: Theme | "system") {
   }
 }
 
+type Lang = "es" | "en";
+
 export function TitleBar() {
   const [mode, setMode] = useState<Theme | "system">("system");
+  const [lang, setLang] = useState<Lang>("es");
   const appWindow = getCurrentWindow();
 
   useEffect(() => {
@@ -28,6 +31,10 @@ export function TitleBar() {
     const resolved = mode === "system" ? systemTheme() : mode;
     const next: Theme = resolved === "dark" ? "light" : "dark";
     setMode(next);
+  };
+
+  const cycleLang = () => {
+    setLang((prev) => (prev === "es" ? "en" : "es"));
   };
 
   return (
@@ -50,6 +57,15 @@ export function TitleBar() {
           title="Cambiar tema claro u oscuro"
         >
           Tema
+        </button>
+        <button
+          type="button"
+          className={`titlebar-btn titlebar-btn-lang ${lang}`}
+          onClick={cycleLang}
+          aria-label="Cambiar idioma"
+          title="Cambiar idioma español / inglés"
+        >
+          lang:{lang}
         </button>
         <button
           type="button"
