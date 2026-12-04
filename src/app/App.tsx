@@ -7,6 +7,7 @@ import {
   pickAppImage,
   pickIcon,
   updateApp,
+  updateAppCategories,
   updateAppVersion,
   deleteApp,
   confirmAction,
@@ -162,6 +163,7 @@ export function App() {
     setError(null);
     setSavingEdit(true);
     try {
+      await updateAppCategories(editing.id, editing.categorias);
       await updateApp(editing.id, editing.name, editing.iconAction, editing.iconSourcePath);
       setEditing(null);
       await load();
@@ -197,6 +199,13 @@ export function App() {
     setUserCategories([...userCategories, val]);
     setNewCategoryValue("");
     setShowCategoryModal(false);
+  };
+
+  const handleSelectCategory = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    if (!editing) return;
+    const val = e.target.value;
+    if (!val || editing.categorias.includes(val)) return;
+    setEditing({ ...editing, categorias: [...editing.categorias, val] });
   };
 
   return (
@@ -339,6 +348,27 @@ export function App() {
                 onChange={(e) => setEditing({ ...editing, name: e.target.value })}
               />
             </label>
+            <div className="field">
+              <label className="field-label" htmlFor="edit-categorias">
+                {t(lang, "categorias")}
+              </label>
+              <select
+                id="edit-categorias"
+                className="field-input"
+                value=""
+                onChange={handleSelectCategory}
+              >
+                <option value="">{t(lang, "seleccionar-categoria")}</option>
+                {allCategorias.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+              <p className="field-hint" aria-live="polite">
+                {t(lang, "categorias-hint")}
+              </p>
+            </div>
             {editing.version_historial.length > 0 ? (
               <div className="field">
                 <span className="field-label">{t(lang, "version-historial")}</span>
