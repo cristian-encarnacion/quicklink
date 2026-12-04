@@ -353,21 +353,28 @@
 
 .categoria-selector {
   display: flex;
+  flex-direction: column;
   gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
 }
 
-.categoria-selector select {
-  flex: 1;
-  min-width: 150px;
+.categoria-selector select,
+.categoria-selector input {
+  width: 100%;
+  min-width: 0;
 }
 
-.categorias-actuales {
+.categoria-actions {
   display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 8px;
+  gap: 8px;
+}
+
+.app-card-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .app-card-categories {

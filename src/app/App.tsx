@@ -276,16 +276,10 @@ export function App() {
               <li key={app.id} className="app-card">
                 <div className="app-card-info">
                   <span className="app-card-name">{app.name}</span>
-                  {app.version ? <span className="app-card-version">{app.version}</span> : null}
                   {app.categorias.length > 0 ? (
-                    <span className="app-card-categories">
-                      {app.categorias.map((c) => (
-                        <span key={c} className="category-tag">
-                          {c}
-                        </span>
-                      ))}
-                    </span>
+                    <span className="app-card-category"> | {app.categorias[0]}</span>
                   ) : null}
+                  {app.version ? <span className="app-card-version">{app.version}</span> : null}
                 </div>
                 <div className="app-card-actions">
                   <button
@@ -355,76 +349,62 @@ export function App() {
                 {t(lang, "categorias")}
               </label>
               <div className="categoria-selector">
-                <select
-                  id="edit-categorias"
-                  className="field-input"
-                  value=""
-                  onChange={handleSelectCategory}
-                >
-                  <option value="">{t(lang, "seleccionar-categoria")}</option>
-                  {allCategorias.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
                 {creatingCategory ? (
-                  <>
-                    <input
-                      id="edit-nueva-categoria"
-                      className="field-input"
-                      value={newCategoryValue}
-                      placeholder={t(lang, "nueva-categoria-placeholder")}
-                      onChange={(e) => setNewCategoryValue(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") handleCreateCategory();
-                      }}
-                    />
-                    <button
-                      type="button"
-                      className="btn-secondary"
-                      onClick={handleCreateCategory}
-                      disabled={!newCategoryValue.trim()}
-                    >
-                      {t(lang, "crear")}
-                    </button>
+                  <input
+                    id="edit-nueva-categoria"
+                    className="field-input"
+                    value={newCategoryValue}
+                    placeholder={t(lang, "nueva-categoria-placeholder")}
+                    onChange={(e) => setNewCategoryValue(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") handleCreateCategory();
+                    }}
+                  />
+                ) : (
+                  <select
+                    id="edit-categorias"
+                    className="field-input"
+                    value=""
+                    onChange={handleSelectCategory}
+                  >
+                    <option value="">{t(lang, "seleccionar-categoria")}</option>
+                    {allCategorias.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <div className="categoria-actions">
+                  {creatingCategory ? (
+                    <>
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        onClick={handleCreateCategory}
+                        disabled={!newCategoryValue.trim()}
+                      >
+                        {t(lang, "crear")}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        onClick={handleToggleCreate}
+                      >
+                        {t(lang, "cancelar")}
+                      </button>
+                    </>
+                  ) : (
                     <button
                       type="button"
                       className="btn-secondary"
                       onClick={handleToggleCreate}
                     >
-                      {t(lang, "cancelar")}
+                      {t(lang, "crear-categoria")}
                     </button>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    className="btn-secondary"
-                    onClick={handleToggleCreate}
-                  >
-                    {t(lang, "crear-categoria")}
-                  </button>
-                )}
-              </div>
-              {editing.categorias.length > 0 ? (
-                <div className="categorias-actuales">
-                  {editing.categorias.map((cat) => (
-                    <span
-                      key={cat}
-                      className="category-tag"
-                      onClick={() => {
-                        if (!editing) return;
-                        setEditing({
-                          ...editing,
-                          categorias: editing.categorias.filter((c) => c !== cat),
-                        });
-                      }}
-                    >
-                      {cat}
-                    </span>
-                  ))}
+                  )}
                 </div>
-              ) : null}
+              </div>
               <p className="field-hint" aria-live="polite">
                 {t(lang, "categorias-hint")}
               </p>
