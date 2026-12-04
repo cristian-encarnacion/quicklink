@@ -26,6 +26,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 - `src/app/App.tsx`, `src/app/app.css`: barra de categorías con chips ("Todas" + categorías dinámicas) encima de la lista de apps para filtrar por categoría.
 - `src/lib/i18n.ts`: sistema de traducciones es/en con claves para todos los textos de la interfaz.
 - `src/app/TitleBar.tsx`, `src/app/App.tsx`, `src/lib/i18n.ts`: selector de idioma funcional que cambia el atributo `lang` del `<html>` y traduce todos los textos de la UI (tema, botones, modales, mensajes de error, etc.).
+- `src/app/App.tsx`, `src/app/app.css`, `src/lib/i18n.ts`: en el modal de edición, select con categorías existentes para elegir, botón "Crear categoría" para agregar una nueva (cambia a input de texto), y chips para ver/quitar categorías asignadas a la app.
 
 ### Cambiado
 

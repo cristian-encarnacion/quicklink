@@ -40,8 +40,9 @@ export function App() {
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
-  const [categoriasInput, setCategoriasInput] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [creatingCategory, setCreatingCategory] = useState(false);
+  const [newCategoryValue, setNewCategoryValue] = useState("");
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const editReturnFocusRef = useRef<HTMLElement | null>(null);
 
@@ -145,7 +146,8 @@ export function App() {
       iconAction: "keep",
       iconSourcePath: null,
     });
-    setCategoriasInput(app.categorias.join(", "));
+    setCreatingCategory(false);
+    setNewCategoryValue("");
   };
 
   useEffect(() => {
@@ -161,14 +163,11 @@ export function App() {
     setError(null);
     setSavingEdit(true);
     try {
-      const categorias = categoriasInput
-        .split(",")
-        .map((c) => c.trim())
-        .filter((c) => c.length > 0);
-      await updateAppCategories(editing.id, categorias);
+      await updateAppCategories(editing.id, editing.categorias);
       await updateApp(editing.id, editing.name, editing.iconAction, editing.iconSourcePath);
       setEditing(null);
-      setCategoriasInput("");
+      setCreatingCategory(false);
+      setNewCategoryValue("");
       await load();
     } catch (e) {
       setError(t(lang, "error-guardar"));
@@ -182,6 +181,30 @@ export function App() {
     const path = await pickIcon();
     if (!path) return;
     setEditing({ ...editing, iconAction: "set", iconSourcePath: path });
+  };
+
+  const handleSelectCategory = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    if (!editing) return;
+    const val = e.target.value;
+    if (!val || editing.categorias.includes(val)) return;
+    setEditing({ ...editing, categorias: [...editing.categorias, val] });
+  };
+
+  const handleCreateCategory = () => {
+    if (!editing) return;
+    const val = newCategoryValue.trim();
+    if (!val || editing.categorias.includes(val)) {
+      setNewCategoryValue("");
+      return;
+    }
+    setEditing({ ...editing, categorias: [...editing.categorias, val] });
+    setNewCategoryValue("");
+    setCreatingCategory(false);
+  };
+
+  const handleToggleCreate = () => {
+    setCreatingCategory((prev) => !prev);
+    if (!creatingCategory) setNewCategoryValue("");
   };
 
   return (
@@ -331,13 +354,77 @@ export function App() {
               <label className="field-label" htmlFor="edit-categorias">
                 {t(lang, "categorias")}
               </label>
-              <input
-                id="edit-categorias"
-                className="field-input"
-                value={categoriasInput}
-                placeholder={t(lang, "categorias-placeholder")}
-                onChange={(e) => setCategoriasInput(e.target.value)}
-              />
+              <div className="categoria-selector">
+                <select
+                  id="edit-categorias"
+                  className="field-input"
+                  value=""
+                  onChange={handleSelectCategory}
+                >
+                  <option value="">{t(lang, "seleccionar-categoria")}</option>
+                  {allCategorias.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+                {creatingCategory ? (
+                  <>
+                    <input
+                      id="edit-nueva-categoria"
+                      className="field-input"
+                      value={newCategoryValue}
+                      placeholder={t(lang, "nueva-categoria-placeholder")}
+                      onChange={(e) => setNewCategoryValue(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") handleCreateCategory();
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={handleCreateCategory}
+                      disabled={!newCategoryValue.trim()}
+                    >
+                      {t(lang, "crear")}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={handleToggleCreate}
+                    >
+                      {t(lang, "cancelar")}
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={handleToggleCreate}
+                  >
+                    {t(lang, "crear-categoria")}
+                  </button>
+                )}
+              </div>
+              {editing.categorias.length > 0 ? (
+                <div className="categorias-actuales">
+                  {editing.categorias.map((cat) => (
+                    <span
+                      key={cat}
+                      className="category-tag"
+                      onClick={() => {
+                        if (!editing) return;
+                        setEditing({
+                          ...editing,
+                          categorias: editing.categorias.filter((c) => c !== cat),
+                        });
+                      }}
+                    >
+                      {cat}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
               <p className="field-hint" aria-live="polite">
                 {t(lang, "categorias-hint")}
               </p>

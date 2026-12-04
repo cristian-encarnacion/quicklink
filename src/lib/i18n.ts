@@ -18,6 +18,11 @@ export const translations: Record<Lang, Record<string, string>> = {
     todas: "Todas",
     "filtrar-todas": "Filtrar por todas las categorías",
     "filtrar-categoria": "Filtrar por {categoria}",
+    // Category selector in edit modal
+    "seleccionar-categoria": "Seleccionar categoría",
+    "nueva-categoria-placeholder": "Nueva categoría",
+    crear: "Crear",
+    "crear-categoria": "Crear categoría",
     // Empty states
     "no-apps": "No hay aplicaciones importadas todavía.",
     "no-results": 'No se encontraron aplicaciones con "{busqueda}".',
@@ -77,6 +82,11 @@ export const translations: Record<Lang, Record<string, string>> = {
     todas: "All",
     "filtrar-todas": "Filter by all categories",
     "filtrar-categoria": "Filter by {categoria}",
+    // Category selector in edit modal
+    "seleccionar-categoria": "Select category",
+    "nueva-categoria-placeholder": "New category",
+    crear: "Create",
+    "crear-categoria": "Create category",
     // Empty states
     "no-apps": "No applications imported yet.",
     "no-results": 'No applications found with "{busqueda}".',

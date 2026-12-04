@@ -351,6 +351,25 @@
   color: var(--on-accent);
 }
 
+.categoria-selector {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.categoria-selector select {
+  flex: 1;
+  min-width: 150px;
+}
+
+.categorias-actuales {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
 .app-card-categories {
   display: flex;
   gap: 6px;
