@@ -1,4 +1,4 @@
-use crate::services::{copy, desktop_entry, icons, launcher_script, metadata, validation};
+use crate::services::{copy, desktop_entry, icons, integrity, launcher_script, metadata, validation};
 use crate::store;
 use crate::store::schema::{AppEntry, StoreData};
 use std::path::{Path, PathBuf};
@@ -70,6 +70,18 @@ pub fn open_app(id: String) -> Result<(), String> {
     let appimage_path = ensure_managed_path(&app.appimage_path, &apps_dir)?;
     let desktop_path = ensure_managed_path(&app.desktop_path, &desk_dir)?;
 
+    // Verifica la integridad del AppImage gestionado antes de ejecutarlo.
+    if let Some(expected_checksum) = &app.checksum {
+        let valid = integrity::verify_checksum(&appimage_path, expected_checksum)
+            .map_err(|e| format!("No se pudo verificar la integridad: {e}"))?;
+        if !valid {
+            return Err(
+                "El archivo AppImage ha sido modificado o está corrupto. No se puede abrir."
+                    .to_string(),
+            );
+        }
+    }
+
     launcher_script::write_script(&script_path, &appimage_path).map_err(|e| e.to_string())?;
 
     // Legacy .desktop files predate StartupNotify/StartupWMClass. Regenerate once
@@ -133,6 +145,11 @@ pub fn import_app(source_path: String) -> Result<AppEntry, String> {
 
     let id = generate_id();
     let managed_appimage = apps_dir.join(format!("{id}.AppImage"));
+
+    // Calcula el checksum SHA-256 del archivo fuente antes de copiarlo,
+    // para poder verificar su integridad en futuras aperturas o actualizaciones.
+    let checksum = integrity::sha256_file(&source).map_err(|e| e.to_string())?;
+
     copy::copy_appimage(&source, &managed_appimage).map_err(|e| e.to_string())?;
 
     let meta = metadata::extract_metadata(&managed_appimage);
@@ -180,6 +197,7 @@ pub fn import_app(source_path: String) -> Result<AppEntry, String> {
         version: meta.version,
         icon_path: icon_path.map(|p| p.to_string_lossy().to_string()),
         startup_wm_class: meta.startup_wm_class,
+        checksum: Some(checksum),
         appimage_path: managed_appimage.to_string_lossy().to_string(),
         desktop_path: desktop_path.to_string_lossy().to_string(),
         script_path: script_path.to_string_lossy().to_string(),
@@ -300,10 +318,14 @@ pub fn update_app_version(id: String, source_path: String) -> Result<AppEntry, S
 
     copy::copy_appimage(&source, &managed_appimage).map_err(|e| e.to_string())?;
 
+    // Recalcula el checksum del nuevo AppImage para futuras verificaciones de integridad.
+    let new_checksum = integrity::sha256_file(&managed_appimage).map_err(|e| e.to_string())?;
+
     // Update version and window class from the new AppImage, but keep personalized name and icon.
     let meta = metadata::extract_metadata(&managed_appimage);
     entry.version = meta.version;
     entry.startup_wm_class = meta.startup_wm_class;
+    entry.checksum = Some(new_checksum);
     if let Some(extracted) = meta.icon_file {
         let _ = std::fs::remove_file(extracted);
     }

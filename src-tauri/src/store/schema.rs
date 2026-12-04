@@ -12,6 +12,8 @@ pub struct AppEntry {
     pub icon_path: Option<String>,
     #[serde(default)]
     pub startup_wm_class: Option<String>,
+    #[serde(default)]
+    pub checksum: Option<String>,
     pub appimage_path: String,
     pub desktop_path: String,
     pub script_path: String,
