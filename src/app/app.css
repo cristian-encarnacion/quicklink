@@ -120,6 +120,16 @@
   gap: 12px;
 }
 
+.app-header .search-container {
+  flex: 1;
+  max-width: 320px;
+  margin: 0;
+}
+
+.app-header .search-container .field-input {
+  width: 100%;
+}
+
 .app-title {
   font-family: var(--font-display);
   font-size: 44px;
@@ -286,10 +296,6 @@
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-}
-
-.search-container {
-  margin-bottom: 12px;
 }
 
 .app-card-categories {

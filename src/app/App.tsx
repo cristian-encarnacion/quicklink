@@ -181,6 +181,16 @@ export function App() {
       <main className="app-main">
         <div className="app-header">
           <h1 className="app-title">QuickLink</h1>
+          <div className="search-container">
+            <input
+              id="search-apps"
+              className="field-input"
+              placeholder="Buscar por nombre o versión"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              aria-label="Buscar aplicaciones"
+            />
+          </div>
           <button type="button" className="btn-primary" onClick={() => void handleImport()} disabled={importing}>
             {importing ? "Importando…" : "Importar"}
           </button>
@@ -195,18 +205,6 @@ export function App() {
             {error}
           </p>
         ) : null}
-        <div className="search-container">
-          <label className="field-label" htmlFor="search-apps">
-            Buscar aplicaciones
-          </label>
-          <input
-            id="search-apps"
-            className="field-input"
-            placeholder="Buscar por nombre o versión"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
         {filteredApps.length === 0 ? (
           <p className="app-empty">
             No se encontraron aplicaciones{search ? ` con "${search}"` : ""}.

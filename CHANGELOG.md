@@ -22,6 +22,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 - `src-tauri/src/store/mod.rs`: test actualizado con `categorias` y `version_historial`.
 - `src/lib/ipc.ts`: `categorias` y `version_historial` en `AppEntry`.
 - `src/app/App.tsx`, `src/app/app.css`: campo de categorías y visualización de historial de versiones en el modal de edición; etiquetas en tarjetas; filtrado por categoría.
+- `src/app/App.tsx`, `src/app/app.css`: buscador movido al header junto al botón Importar; eliminado label "Buscar aplicaciones".
 
 ### Cambiado
 
