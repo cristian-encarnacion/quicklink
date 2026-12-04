@@ -369,7 +369,7 @@
   min-width: 0;
   border: 1.5px solid var(--line);
   border-radius: var(--radius-xs);
-  background: var(--surface-2);
+  background-color: var(--surface-2);
   color: var(--fg);
   font: inherit;
   font-size: 14px;
@@ -380,14 +380,24 @@
 }
 
 .categoria-selector select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
+  background-color: var(--surface-2);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2355535f' d='M6 9.5l3-3.5-3-3.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
+  cursor: pointer;
 }
 
 .categoria-selector select::-ms-expand {
   display: none;
+}
+
+.categoria-selector select:focus,
+.categoria-selector input:focus {
+  outline: none;
+  border-color: var(--accent-fill);
 }
 
 .categoria-actions {
