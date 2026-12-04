@@ -355,7 +355,7 @@ export function App() {
               <select
                 id="edit-categorias"
                 className="field-input categoria-selector-select"
-                value=""
+                value={editing.categorias[0] || ""}
                 onChange={handleSelectCategory}
               >
                 <option value="">{t(lang, "seleccionar-categoria")}</option>
