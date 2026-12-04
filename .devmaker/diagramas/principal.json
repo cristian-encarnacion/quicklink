@@ -1,7 +1,183 @@
 {
   "id": "principal",
   "nombre": "Diagrama principal",
-  "nodes": [],
-  "edges": [],
-  "actualizadoEn": "2026-12-04T01:56:57.861167162+00:00"
+  "actualizadoEn": "2026-12-04T18:59:00.000000000+00:00",
+  "nodes": [
+    {
+      "id": "usuario",
+      "label": "Usuario",
+      "tipo": "actor",
+      "grupo": "interfaz"
+    },
+    {
+      "id": "app",
+      "label": "QuickLink App (React + Vite)",
+      "tipo": "componente",
+      "grupo": "interfaz"
+    },
+    {
+      "id": "ipc",
+      "label": "ipc.ts (único lugar que llama a invoke)",
+      "tipo": "modulo",
+      "grupo": "interfaz"
+    },
+    {
+      "id": "tauri",
+      "label": "Tauri 2 (Rust backend)",
+      "tipo": "componente",
+      "grupo": "backend"
+    },
+    {
+      "id": "commands",
+      "label": "Comandos Tauri (apps.rs)",
+      "tipo": "modulo",
+      "grupo": "backend"
+    },
+    {
+      "id": "services",
+      "label": "Servicios (copy, metadata, icons, launcher_script, desktop_entry, validation)",
+      "tipo": "modulo",
+      "grupo": "backend"
+    },
+    {
+      "id": "store",
+      "label": "Store JSON (registro atómico + .bak)",
+      "tipo": "modulo",
+      "grupo": "backend"
+    },
+    {
+      "id": "platform",
+      "label": "Platform (Linux permisos)",
+      "tipo": "modulo",
+      "grupo": "backend"
+    },
+    {
+      "id": "apps_dir",
+      "label": "~/Applications/<id>.AppImage",
+      "tipo": "dato",
+      "grupo": "sistema"
+    },
+    {
+      "id": "config_dir",
+      "label": "~/.config/quicklink/",
+      "tipo": "dato",
+      "grupo": "sistema"
+    },
+    {
+      "id": "desktop_dir",
+      "label": "~/.local/share/applications/",
+      "tipo": "dato",
+      "grupo": "sistema"
+    },
+    {
+      "id": "flujo_importar",
+      "label": "Flujo: Importar AppImage",
+      "tipo": "flujo",
+      "grupo": "flujo"
+    },
+    {
+      "id": "flujo_abrir",
+      "label": "Flujo: Abrir aplicación",
+      "tipo": "flujo",
+      "grupo": "flujo"
+    },
+    {
+      "id": "flujo_actualizar",
+      "label": "Flujo: Actualizar versión",
+      "tipo": "flujo",
+      "grupo": "flujo"
+    },
+    {
+      "id": "flujo_eliminar",
+      "label": "Flujo: Eliminar aplicación",
+      "tipo": "flujo",
+      "grupo": "flujo"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "usuario",
+      "to": "app",
+      "label": "usa"
+    },
+    {
+      "id": "e2",
+      "from": "app",
+      "to": "ipc",
+      "label": "llama"
+    },
+    {
+      "id": "e3",
+      "from": "ipc",
+      "to": "tauri",
+      "label": "invoke"
+    },
+    {
+      "id": "e4",
+      "from": "tauri",
+      "to": "commands",
+      "label": "expone"
+    },
+    {
+      "id": "e5",
+      "from": "commands",
+      "to": "services",
+      "label": "usa"
+    },
+    {
+      "id": "e6",
+      "from": "services",
+      "to": "store",
+      "label": "lee/escribe"
+    },
+    {
+      "id": "e7",
+      "from": "services",
+      "to": "platform",
+      "label": "usa"
+    },
+    {
+      "id": "e8",
+      "from": "services",
+      "to": "apps_dir",
+      "label": "copia AppImage"
+    },
+    {
+      "id": "e9",
+      "from": "services",
+      "to": "config_dir",
+      "label": "guarda registro, iconos, scripts"
+    },
+    {
+      "id": "e10",
+      "from": "services",
+      "to": "desktop_dir",
+      "label": "crea .desktop"
+    },
+    {
+      "id": "e11",
+      "from": "app",
+      "to": "flujo_importar",
+      "label": "ejecuta"
+    },
+    {
+      "id": "e12",
+      "from": "app",
+      "to": "flujo_abrir",
+      "label": "ejecuta"
+    },
+    {
+      "id": "e13",
+      "from": "app",
+      "to": "flujo_actualizar",
+      "label": "ejecuta"
+    },
+    {
+      "id": "e14",
+      "from": "app",
+      "to": "flujo_eliminar",
+      "label": "ejecuta"
+    }
+  ]
 }
