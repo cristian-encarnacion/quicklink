@@ -23,6 +23,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 - `src/lib/ipc.ts`: `categorias` y `version_historial` en `AppEntry`.
 - `src/app/App.tsx`, `src/app/app.css`: campo de categorías y visualización de historial de versiones en el modal de edición; etiquetas en tarjetas; filtrado por categoría.
 - `src/app/App.tsx`, `src/app/app.css`: buscador movido al header junto al botón Importar; eliminado label "Buscar aplicaciones".
+- `src/app/App.tsx`, `src/app/app.css`: barra de categorías con chips ("Todas" + categorías dinámicas) encima de la lista de apps para filtrar por categoría.
 
 ### Cambiado
 
