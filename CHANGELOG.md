@@ -27,7 +27,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 - `src/lib/i18n.ts`: sistema de traducciones es/en con claves para todos los textos de la interfaz.
 - `src/app/TitleBar.tsx`, `src/app/App.tsx`, `src/lib/i18n.ts`: selector de idioma funcional que cambia el atributo `lang` del `<html>` y traduce todos los textos de la UI (tema, botones, modales, mensajes de error, etc.).
 - `src/app/App.tsx`: en el modal de edición se dejó solo el `<select>` de categorías existentes (sin input de texto ni botones crear/cancelar); el botón "Crear categoría" se mantiene solo en el header con su modal independiente.
-- `src/app/app.css`: select de categoría estilizado con tokens Kivora TC (fondo, borde, color, flecha personalizada); select e input texto con misma altura fija (42px) para evitar saltos al cambiar; en tarjetas, título y categoría en una sola línea con nowrap.
+- `src/app/app.css`: select de categoría estilizado con tokens Kivora TC sin `!important` (selectores específicos `select.categoria-selector-select`); fondo, borde, color, flecha personalizada; select e input texto con misma altura fija (42px); en tarjetas, título y categoría en una sola línea con nowrap.
 - `src/app/App.tsx`, `src/app/app.css`, `src/lib/i18n.ts`: botón "Crear categoría" movido al header junto a Importar; al hacer clic abre un modal para crear una categoría nueva que se agrega a la lista de categorías disponibles en el select del modal de edición.
 
 ### Cambiado
