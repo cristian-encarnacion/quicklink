@@ -27,6 +27,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 - `src/lib/i18n.ts`: sistema de traducciones es/en con claves para todos los textos de la interfaz.
 - `src/app/TitleBar.tsx`, `src/app/App.tsx`, `src/lib/i18n.ts`: selector de idioma funcional que cambia el atributo `lang` del `<html>` y traduce todos los textos de la UI (tema, botones, modales, mensajes de error, etc.).
 - `src/app/App.tsx`, `src/app/app.css`, `src/lib/i18n.ts`: en el modal de edición, select con categorías existentes para elegir, botón "Crear categoría" para agregar una nueva (cambia a input de texto), y chips para ver/quitar categorías asignadas a la app.
+- `src/app/App.tsx`, `src/app/app.css`: en el modal de edición, botones crear/cancelar apilados debajo del input/select y quitados los chips de categorías asignadas (una categoría por app); en las tarjetas de apps, la categoría se muestra al lado del título (Nombre | categoría).
+- `src/app/app.css`: select de categoría estilizado con tokens Kivora TC (fondo, borde, color, flecha personalizada); select e input texto con misma altura fija (42px) para evitar saltos al cambiar; en tarjetas, título y categoría en una sola línea con nowrap.
 
 ### Cambiado
 
