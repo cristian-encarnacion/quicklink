@@ -35,7 +35,10 @@ mod tests {
 
     #[test]
     fn sha256_of_empty_file_is_deterministic() {
-        let dir = std::env::temp_dir().join(format!("quicklink-integrity-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "quicklink-integrity-empty-{:?}",
+            std::thread::current().id()
+        ));
         fs::create_dir_all(&dir).unwrap();
         let file = dir.join("empty.txt");
         fs::write(&file, "").unwrap();
@@ -49,7 +52,10 @@ mod tests {
 
     #[test]
     fn sha256_of_known_content_is_deterministic() {
-        let dir = std::env::temp_dir().join(format!("quicklink-integrity-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "quicklink-integrity-content-{:?}",
+            std::thread::current().id()
+        ));
         fs::create_dir_all(&dir).unwrap();
         let file = dir.join("content.txt");
         fs::write(&file, "hello world").unwrap();
@@ -62,7 +68,10 @@ mod tests {
 
     #[test]
     fn verify_checksum_returns_true_when_hash_matches() {
-        let dir = std::env::temp_dir().join(format!("quicklink-integrity-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "quicklink-integrity-match-{:?}",
+            std::thread::current().id()
+        ));
         fs::create_dir_all(&dir).unwrap();
         let file = dir.join("verify.txt");
         fs::write(&file, "test data").unwrap();
@@ -75,7 +84,10 @@ mod tests {
 
     #[test]
     fn verify_checksum_returns_false_when_hash_differs() {
-        let dir = std::env::temp_dir().join(format!("quicklink-integrity-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "quicklink-integrity-diff-{:?}",
+            std::thread::current().id()
+        ));
         fs::create_dir_all(&dir).unwrap();
         let file = dir.join("verify2.txt");
         fs::write(&file, "test data").unwrap();
