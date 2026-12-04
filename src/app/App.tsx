@@ -41,8 +41,9 @@ export function App() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [creatingCategory, setCreatingCategory] = useState(false);
   const [newCategoryValue, setNewCategoryValue] = useState("");
+  const [showCategoryModal, setShowCategoryModal] = useState(false);
+  const [userCategories, setUserCategories] = useState<string[]>([]);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const editReturnFocusRef = useRef<HTMLElement | null>(null);
 
@@ -57,7 +58,7 @@ export function App() {
   };
 
   const allCategorias = Array.from(
-    new Set(apps.flatMap((app) => app.categorias).filter(Boolean))
+    new Set([...apps.flatMap((app) => app.categorias), ...userCategories].filter(Boolean))
   ).sort();
 
   const filteredApps = apps.filter((app) => {
@@ -146,7 +147,6 @@ export function App() {
       iconAction: "keep",
       iconSourcePath: null,
     });
-    setCreatingCategory(false);
     setNewCategoryValue("");
   };
 
@@ -166,8 +166,6 @@ export function App() {
       await updateAppCategories(editing.id, editing.categorias);
       await updateApp(editing.id, editing.name, editing.iconAction, editing.iconSourcePath);
       setEditing(null);
-      setCreatingCategory(false);
-      setNewCategoryValue("");
       await load();
     } catch (e) {
       setError(t(lang, "error-guardar"));
@@ -183,28 +181,31 @@ export function App() {
     setEditing({ ...editing, iconAction: "set", iconSourcePath: path });
   };
 
+  const handleOpenCategoryModal = () => {
+    setShowCategoryModal(true);
+  };
+
+  const handleCloseCategoryModal = () => {
+    setShowCategoryModal(false);
+    setNewCategoryValue("");
+  };
+
+  const handleCreateCategoryFromModal = () => {
+    const val = newCategoryValue.trim();
+    if (!val || userCategories.includes(val)) {
+      setNewCategoryValue("");
+      return;
+    }
+    setUserCategories([...userCategories, val]);
+    setNewCategoryValue("");
+    setShowCategoryModal(false);
+  };
+
   const handleSelectCategory = (e: React.ChangeEvent<HTMLSelectElement>) => {
     if (!editing) return;
     const val = e.target.value;
     if (!val || editing.categorias.includes(val)) return;
     setEditing({ ...editing, categorias: [...editing.categorias, val] });
-  };
-
-  const handleCreateCategory = () => {
-    if (!editing) return;
-    const val = newCategoryValue.trim();
-    if (!val || editing.categorias.includes(val)) {
-      setNewCategoryValue("");
-      return;
-    }
-    setEditing({ ...editing, categorias: [...editing.categorias, val] });
-    setNewCategoryValue("");
-    setCreatingCategory(false);
-  };
-
-  const handleToggleCreate = () => {
-    setCreatingCategory((prev) => !prev);
-    if (!creatingCategory) setNewCategoryValue("");
   };
 
   return (
@@ -226,6 +227,9 @@ export function App() {
             </div>
             <button type="button" className="btn-primary" onClick={() => void handleImport()} disabled={importing}>
               {importing ? t(lang, "importando") : t(lang, "importar")}
+            </button>
+            <button type="button" className="btn-secondary" onClick={handleOpenCategoryModal}>
+              {t(lang, "crear-categoria")}
             </button>
           </div>
         </div>
@@ -348,63 +352,19 @@ export function App() {
               <label className="field-label" htmlFor="edit-categorias">
                 {t(lang, "categorias")}
               </label>
-              <div className="categoria-selector">
-                {creatingCategory ? (
-                  <input
-                    id="edit-nueva-categoria"
-                    className="field-input"
-                    value={newCategoryValue}
-                    placeholder={t(lang, "nueva-categoria-placeholder")}
-                    onChange={(e) => setNewCategoryValue(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") handleCreateCategory();
-                    }}
-                  />
-                ) : (
-                  <select
-                    id="edit-categorias"
-                    className="field-input"
-                    value=""
-                    onChange={handleSelectCategory}
-                  >
-                    <option value="">{t(lang, "seleccionar-categoria")}</option>
-                    {allCategorias.map((cat) => (
-                      <option key={cat} value={cat}>
-                        {cat}
-                      </option>
-                    ))}
-                  </select>
-                )}
-                <div className="categoria-actions">
-                  {creatingCategory ? (
-                    <>
-                      <button
-                        type="button"
-                        className="btn-secondary"
-                        onClick={handleCreateCategory}
-                        disabled={!newCategoryValue.trim()}
-                      >
-                        {t(lang, "crear")}
-                      </button>
-                      <button
-                        type="button"
-                        className="btn-secondary"
-                        onClick={handleToggleCreate}
-                      >
-                        {t(lang, "cancelar")}
-                      </button>
-                    </>
-                  ) : (
-                    <button
-                      type="button"
-                      className="btn-secondary"
-                      onClick={handleToggleCreate}
-                    >
-                      {t(lang, "crear-categoria")}
-                    </button>
-                  )}
-                </div>
-              </div>
+              <select
+                id="edit-categorias"
+                className="field-input"
+                value=""
+                onChange={handleSelectCategory}
+              >
+                <option value="">{t(lang, "seleccionar-categoria")}</option>
+                {allCategorias.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
               <p className="field-hint" aria-live="polite">
                 {t(lang, "categorias-hint")}
               </p>
@@ -452,6 +412,52 @@ export function App() {
               </button>
               <button type="button" className="btn-primary" onClick={() => void saveEdit()} disabled={savingEdit}>
                 {savingEdit ? t(lang, "guardando") : t(lang, "guardar")}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {showCategoryModal ? (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") handleCloseCategoryModal();
+          }}
+        >
+          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="create-category-title">
+            <h2 id="create-category-title" className="modal-title">{t(lang, "crear-categoria")}</h2>
+            <div className="field">
+              <label className="field-label" htmlFor="create-category-input">
+                {t(lang, "nombre-categoria")}
+              </label>
+              <input
+                id="create-category-input"
+                className="field-input"
+                value={newCategoryValue}
+                placeholder={t(lang, "nueva-categoria-placeholder")}
+                onChange={(e) => setNewCategoryValue(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") handleCreateCategoryFromModal();
+                }}
+                autoFocus
+              />
+              <p className="field-hint" aria-live="polite">
+                {t(lang, "categorias-hint")}
+              </p>
+            </div>
+            <div className="modal-actions">
+              <button type="button" className="btn-secondary" onClick={handleCloseCategoryModal}>
+                {t(lang, "cancelar")}
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={handleCreateCategoryFromModal}
+                disabled={!newCategoryValue.trim() || userCategories.includes(newCategoryValue.trim())}
+              >
+                {t(lang, "crear")}
               </button>
             </div>
           </div>

@@ -21,6 +21,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     // Category selector in edit modal
     "seleccionar-categoria": "Seleccionar categoría",
     "nueva-categoria-placeholder": "Nueva categoría",
+    "nombre-categoria": "Nombre de categoría",
     crear: "Crear",
     "crear-categoria": "Crear categoría",
     // Empty states
@@ -85,6 +86,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     // Category selector in edit modal
     "seleccionar-categoria": "Select category",
     "nueva-categoria-placeholder": "New category",
+    "nombre-categoria": "Category name",
     crear: "Create",
     "crear-categoria": "Create category",
     // Empty states
