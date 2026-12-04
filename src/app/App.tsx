@@ -39,6 +39,7 @@ export function App() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [categoriasInput, setCategoriasInput] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const editReturnFocusRef = useRef<HTMLElement | null>(null);
 
@@ -52,13 +53,19 @@ export function App() {
     }
   };
 
+  const allCategorias = Array.from(
+    new Set(apps.flatMap((app) => app.categorias).filter(Boolean))
+  ).sort();
+
   const filteredApps = apps.filter((app) => {
     const term = search.toLowerCase();
-    return (
+    const matchesSearch =
       app.name.toLowerCase().includes(term) ||
       (app.version?.toLowerCase().includes(term) ?? false) ||
-      app.categorias.some((c) => c.toLowerCase().includes(term))
-    );
+      app.categorias.some((c) => c.toLowerCase().includes(term));
+    const matchesCategory =
+      !selectedCategory || app.categorias.includes(selectedCategory);
+    return matchesSearch && matchesCategory;
   });
 
   useEffect(() => {
@@ -204,6 +211,31 @@ export function App() {
           <p className="store-warning" role="alert">
             {error}
           </p>
+        ) : null}
+        {allCategorias.length > 0 ? (
+          <div className="category-bar">
+            <button
+              type="button"
+              className={`category-chip ${!selectedCategory ? "active" : ""}`}
+              onClick={() => setSelectedCategory(null)}
+              aria-label="Filtrar por todas las categorías"
+            >
+              Todas
+            </button>
+            {allCategorias.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`category-chip ${selectedCategory === cat ? "active" : ""}`}
+                onClick={() =>
+                  setSelectedCategory(selectedCategory === cat ? null : cat)
+                }
+                aria-label={`Filtrar por ${cat}`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         ) : null}
         {filteredApps.length === 0 ? (
           <p className="app-empty">

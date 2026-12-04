@@ -298,6 +298,39 @@
   gap: 8px;
 }
 
+.category-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+
+.category-chip:hover {
+  border-color: var(--accent-fill);
+  color: var(--accent-solid);
+}
+
+.category-chip.active {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+}
+
 .app-card-categories {
   display: flex;
   gap: 6px;
