@@ -62,6 +62,7 @@ pub fn run() {
             commands::apps::open_app,
             commands::apps::import_app,
             commands::apps::update_app,
+            commands::apps::update_app_categories,
             commands::apps::update_app_version,
             commands::apps::delete_app
         ])

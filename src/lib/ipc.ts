@@ -12,6 +12,7 @@ export interface AppEntry {
   name: string;
   version: string | null;
   icon_path: string | null;
+  categorias: string[];
   appimage_path: string;
   desktop_path: string;
   script_path: string;
@@ -73,6 +74,13 @@ export async function updateAppVersion(id: string, sourcePath: string): Promise<
 
 export async function deleteApp(id: string): Promise<void> {
   return invoke<void>("delete_app", { id });
+}
+
+export async function updateAppCategories(
+  id: string,
+  categorias: string[],
+): Promise<AppEntry> {
+  return invoke<AppEntry>("update_app_categories", { id, categorias });
 }
 
 export async function confirmAction(message: string, title = "Confirmar"): Promise<boolean> {

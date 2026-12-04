@@ -7,6 +7,7 @@ import {
   pickAppImage,
   pickIcon,
   updateApp,
+  updateAppCategories,
   updateAppVersion,
   deleteApp,
   confirmAction,
@@ -19,6 +20,7 @@ import "./app.css";
 type EditState = {
   id: string;
   name: string;
+  categorias: string[];
   iconAction: "keep" | "reset" | "set";
   iconSourcePath: string | null;
 };
@@ -35,6 +37,7 @@ export function App() {
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  const [categoriasInput, setCategoriasInput] = useState("");
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const editReturnFocusRef = useRef<HTMLElement | null>(null);
 
@@ -52,7 +55,8 @@ export function App() {
     const term = search.toLowerCase();
     return (
       app.name.toLowerCase().includes(term) ||
-      (app.version?.toLowerCase().includes(term) ?? false)
+      (app.version?.toLowerCase().includes(term) ?? false) ||
+      app.categorias.some((c) => c.toLowerCase().includes(term))
     );
   });
 
@@ -123,7 +127,14 @@ export function App() {
   const openEdit = (app: AppEntry, trigger: HTMLElement) => {
     setError(null);
     editReturnFocusRef.current = trigger;
-    setEditing({ id: app.id, name: app.name, iconAction: "keep", iconSourcePath: null });
+    setEditing({
+      id: app.id,
+      name: app.name,
+      categorias: app.categorias,
+      iconAction: "keep",
+      iconSourcePath: null,
+    });
+    setCategoriasInput(app.categorias.join(", "));
   };
 
   useEffect(() => {
@@ -139,8 +150,14 @@ export function App() {
     setError(null);
     setSavingEdit(true);
     try {
+      const categorias = categoriasInput
+        .split(",")
+        .map((c) => c.trim())
+        .filter((c) => c.length > 0);
+      await updateAppCategories(editing.id, categorias);
       await updateApp(editing.id, editing.name, editing.iconAction, editing.iconSourcePath);
       setEditing(null);
+      setCategoriasInput("");
       await load();
     } catch (e) {
       setError(typeof e === "string" ? e : "No se pudo guardar los cambios.");
@@ -199,6 +216,15 @@ export function App() {
                 <div className="app-card-info">
                   <span className="app-card-name">{app.name}</span>
                   {app.version ? <span className="app-card-version">{app.version}</span> : null}
+                  {app.categorias.length > 0 ? (
+                    <span className="app-card-categories">
+                      {app.categorias.map((c) => (
+                        <span key={c} className="category-tag">
+                          {c}
+                        </span>
+                      ))}
+                    </span>
+                  ) : null}
                 </div>
                 <div className="app-card-actions">
                   <button
@@ -263,6 +289,21 @@ export function App() {
                 onChange={(e) => setEditing({ ...editing, name: e.target.value })}
               />
             </label>
+            <div className="field">
+              <label className="field-label" htmlFor="edit-categorias">
+                Categorías
+              </label>
+              <input
+                id="edit-categorias"
+                className="field-input"
+                value={categoriasInput}
+                placeholder="trabajo, utilidad, entretenimiento"
+                onChange={(e) => setCategoriasInput(e.target.value)}
+              />
+              <p className="field-hint" aria-live="polite">
+                Separa las categorías con comas.
+              </p>
+            </div>
             <div className="field">
               <span className="field-label" id="edit-icon-label">Ícono</span>
               <div className="icon-actions" aria-labelledby="edit-icon-label">
