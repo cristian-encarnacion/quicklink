@@ -1,183 +1,253 @@
 {
   "id": "principal",
   "nombre": "Diagrama principal",
-  "actualizadoEn": "2026-12-04T18:59:00.000000000+00:00",
   "nodes": [
     {
+      "id": "principal",
+      "position": {
+        "x": 642.3049956981743,
+        "y": -115.06963551286428
+      },
+      "data": {
+        "label": "Usuario"
+      }
+    },
+    {
       "id": "usuario",
-      "label": "Usuario",
-      "tipo": "actor",
-      "grupo": "interfaz"
+      "position": {
+        "x": 206.7759083324135,
+        "y": -542.2206073376898
+      },
+      "data": {
+        "label": "Usuario"
+      }
     },
     {
       "id": "app",
-      "label": "QuickLink App (React + Vite)",
-      "tipo": "componente",
-      "grupo": "interfaz"
+      "position": {
+        "x": 179.96806510864783,
+        "y": -392.5977290746435
+      },
+      "data": {
+        "label": "QuickLink App (React + Vite)"
+      }
     },
     {
       "id": "ipc",
-      "label": "ipc.ts (único lugar que llama a invoke)",
-      "tipo": "modulo",
-      "grupo": "interfaz"
+      "position": {
+        "x": -7.260729382114242,
+        "y": -202.9222573568961
+      },
+      "data": {
+        "label": "ipc.ts (único lugar que llama a invoke)"
+      }
     },
     {
       "id": "tauri",
-      "label": "Tauri 2 (Rust backend)",
-      "tipo": "componente",
-      "grupo": "backend"
+      "position": {
+        "x": -237.4486476086136,
+        "y": -15.088997204632022
+      },
+      "data": {
+        "label": "Tauri 2 (Rust backend)"
+      }
     },
     {
       "id": "commands",
-      "label": "Comandos Tauri (apps.rs)",
-      "tipo": "modulo",
-      "grupo": "backend"
+      "position": {
+        "x": -145.13606464224367,
+        "y": 143.36210252409936
+      },
+      "data": {
+        "label": "Comandos Tauri (apps.rs)"
+      }
     },
     {
       "id": "services",
-      "label": "Servicios (copy, metadata, icons, launcher_script, desktop_entry, validation)",
-      "tipo": "modulo",
-      "grupo": "backend"
+      "position": {
+        "x": -5.543932862992051,
+        "y": 287.0506661082741
+      },
+      "data": {
+        "label": "Servicios (copy, metadata, icons, launcher_script, desktop_entry, validation)"
+      }
     },
     {
       "id": "store",
-      "label": "Store JSON (registro atómico + .bak)",
-      "tipo": "modulo",
-      "grupo": "backend"
+      "position": {
+        "x": -343.0238723881695,
+        "y": 419.0072993953896
+      },
+      "data": {
+        "label": "Store JSON (registro atómico + .bak)"
+      }
     },
     {
       "id": "platform",
-      "label": "Platform (Linux permisos)",
-      "tipo": "modulo",
-      "grupo": "backend"
+      "position": {
+        "x": 197.70307529159092,
+        "y": 636.2127253437955
+      },
+      "data": {
+        "label": "Platform (Linux permisos)"
+      }
     },
     {
       "id": "apps_dir",
-      "label": "~/Applications/<id>.AppImage",
-      "tipo": "dato",
-      "grupo": "sistema"
+      "position": {
+        "x": -35.16516139953363,
+        "y": 673.6537010011259
+      },
+      "data": {
+        "label": "~/Applications/<id>.AppImage"
+      }
     },
     {
       "id": "config_dir",
-      "label": "~/.config/quicklink/",
-      "tipo": "dato",
-      "grupo": "sistema"
+      "position": {
+        "x": -250.5425701622377,
+        "y": 618.3508181695051
+      },
+      "data": {
+        "label": "~/.config/quicklink/"
+      }
     },
     {
       "id": "desktop_dir",
-      "label": "~/.local/share/applications/",
-      "tipo": "dato",
-      "grupo": "sistema"
+      "position": {
+        "x": 307.65158754312995,
+        "y": 462.6037185044272
+      },
+      "data": {
+        "label": "~/.local/share/applications/"
+      }
     },
     {
       "id": "flujo_importar",
-      "label": "Flujo: Importar AppImage",
-      "tipo": "flujo",
-      "grupo": "flujo"
+      "position": {
+        "x": 485.612722130312,
+        "y": -270.78494828971077
+      },
+      "data": {
+        "label": "Flujo: Importar AppImage"
+      }
     },
     {
       "id": "flujo_abrir",
-      "label": "Flujo: Abrir aplicación",
-      "tipo": "flujo",
-      "grupo": "flujo"
+      "position": {
+        "x": 413.74690100615175,
+        "y": -157.38838148278322
+      },
+      "data": {
+        "label": "Flujo: Abrir aplicación"
+      }
     },
     {
       "id": "flujo_actualizar",
-      "label": "Flujo: Actualizar versión",
-      "tipo": "flujo",
-      "grupo": "flujo"
+      "position": {
+        "x": 113.6331317155412,
+        "y": -9.42628236950829
+      },
+      "data": {
+        "label": "Flujo: Actualizar versión"
+      }
     },
     {
       "id": "flujo_eliminar",
-      "label": "Flujo: Eliminar aplicación",
-      "tipo": "flujo",
-      "grupo": "flujo"
+      "position": {
+        "x": 327.84266603856906,
+        "y": 20.759589027995144
+      },
+      "data": {
+        "label": "Flujo: Eliminar aplicación"
+      }
     }
   ],
   "edges": [
     {
       "id": "e1",
-      "from": "usuario",
-      "to": "app",
+      "source": "usuario",
+      "target": "app",
       "label": "usa"
     },
     {
       "id": "e2",
-      "from": "app",
-      "to": "ipc",
+      "source": "app",
+      "target": "ipc",
       "label": "llama"
     },
     {
       "id": "e3",
-      "from": "ipc",
-      "to": "tauri",
+      "source": "ipc",
+      "target": "tauri",
       "label": "invoke"
     },
     {
       "id": "e4",
-      "from": "tauri",
-      "to": "commands",
+      "source": "tauri",
+      "target": "commands",
       "label": "expone"
     },
     {
       "id": "e5",
-      "from": "commands",
-      "to": "services",
+      "source": "commands",
+      "target": "services",
       "label": "usa"
     },
     {
       "id": "e6",
-      "from": "services",
-      "to": "store",
+      "source": "services",
+      "target": "store",
       "label": "lee/escribe"
     },
     {
       "id": "e7",
-      "from": "services",
-      "to": "platform",
+      "source": "services",
+      "target": "platform",
       "label": "usa"
     },
     {
       "id": "e8",
-      "from": "services",
-      "to": "apps_dir",
+      "source": "services",
+      "target": "apps_dir",
       "label": "copia AppImage"
     },
     {
       "id": "e9",
-      "from": "services",
-      "to": "config_dir",
+      "source": "services",
+      "target": "config_dir",
       "label": "guarda registro, iconos, scripts"
     },
     {
       "id": "e10",
-      "from": "services",
-      "to": "desktop_dir",
+      "source": "services",
+      "target": "desktop_dir",
       "label": "crea .desktop"
     },
     {
       "id": "e11",
-      "from": "app",
-      "to": "flujo_importar",
+      "source": "app",
+      "target": "flujo_importar",
       "label": "ejecuta"
     },
     {
       "id": "e12",
-      "from": "app",
-      "to": "flujo_abrir",
+      "source": "app",
+      "target": "flujo_abrir",
       "label": "ejecuta"
     },
     {
       "id": "e13",
-      "from": "app",
-      "to": "flujo_actualizar",
+      "source": "app",
+      "target": "flujo_actualizar",
       "label": "ejecuta"
     },
     {
       "id": "e14",
-      "from": "app",
-      "to": "flujo_eliminar",
+      "source": "app",
+      "target": "flujo_eliminar",
       "label": "ejecuta"
     }
-  ]
+  ],
+  "actualizadoEn": "2026-12-04T21:14:27.413639274+00:00"
 }
