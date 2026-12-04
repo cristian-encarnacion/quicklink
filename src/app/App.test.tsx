@@ -65,7 +65,7 @@ describe("App", () => {
   it("muestra mensaje cuando no hay aplicaciones importadas", async () => {
     render(<App />);
     await waitFor(() =>
-      expect(screen.getByText("No se encontraron aplicaciones.")).not.toBeNull()
+      expect(screen.getByText("No hay aplicaciones importadas todavía.")).not.toBeNull()
     );
   });
 
