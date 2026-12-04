@@ -210,8 +210,11 @@ export function App() {
   const handleSelectCategory = (e: React.ChangeEvent<HTMLSelectElement>) => {
     if (!editing) return;
     const val = e.target.value;
-    if (!val || editing.categorias.includes(val)) return;
-    setEditing({ ...editing, categorias: [...editing.categorias, val] });
+    if (!val) {
+      setEditing({ ...editing, categorias: [] });
+      return;
+    }
+    setEditing({ ...editing, categorias: [val] });
   };
 
   return (
