@@ -1,0 +1,125 @@
+/* Tokens de estilo Kivora TC para QuickLink.
+   Copiados de la skill estilo-apps y adaptados a rutas locales. */
+
+@font-face {
+  font-family: "Lilita One";
+  src: url("../assets/fonts/LilitaOne-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("../assets/fonts/Outfit-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/JetBrainsMono-Variable.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f4f2ff;
+  --surface: #ffffff;
+  --surface-2: #ebe8fb;
+  --fg: #1c1b22;
+  --muted: #55535f;
+  --line: #d6d2ea;
+
+  --accent-fill: #8b6cf6;
+  --accent-solid: #5b3fd1;
+  --on-accent: #ffffff;
+
+  --ok: #13875a;
+  --warn: #9a6a00;
+  --danger: #c23a63;
+
+  --radius: 22px;
+  --radius-xs: 10px;
+  --pill: 999px;
+  --espacio-xs: 4px;
+  --punto-ventana: 12px;
+  --area-control-ventana: 28px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 0.15s;
+
+  --font-display: "Lilita One", sans-serif;
+  --font-text: "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c1b22;
+    --surface: #2a2933;
+    --surface-2: #34333f;
+    --fg: #ffffff;
+    --muted: #b9b6c9;
+    --line: #3d3c49;
+    --accent-fill: #8b6cf6;
+    --accent-solid: #8b6cf6;
+    --on-accent: #1c1b22;
+    --ok: #6fe3a4;
+    --warn: #ffd166;
+    --danger: #ff6b8a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #1c1b22;
+  --surface: #2a2933;
+  --surface-2: #34333f;
+  --fg: #ffffff;
+  --muted: #b9b6c9;
+  --line: #3d3c49;
+  --accent-fill: #8b6cf6;
+  --accent-solid: #8b6cf6;
+  --on-accent: #1c1b22;
+  --ok: #6fe3a4;
+  --warn: #ffd166;
+  --danger: #ff6b8a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+html,
+body {
+  background: transparent;
+}
+
+body {
+  font-family: var(--font-text);
+  font-size: 16px;
+  color: var(--fg);
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-fill);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
