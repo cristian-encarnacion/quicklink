@@ -9,6 +9,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 - Archivo `.gitignore` en la raíz: ignora `node_modules/`, `dist/`, `src-tauri/target/`, `src-tauri/gen/`, `.env`, paquetes `.rpm`/`.deb`/`.AppImage`, y archivos de IDE y sistema operativo.
 - `AGENTS.md` reescrito con reglas del proyecto, estructura y flujo de trabajo (reemplaza la referencia a `.devmaker/` inexistente).
 - `CONTRIBUTING.md`: guía de contribución para el proyecto.
+- `.github/workflows/ci.yml`: pipeline de GitHub Actions con lint (tsc), pruebas de backend (cargo test), build de Tauri (.AppImage, .deb, .rpm) y release automática en pushes a main.
 
 ### Cambiado
 
