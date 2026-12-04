@@ -29,6 +29,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 - `src/app/App.tsx`, `src/app/app.css`, `src/lib/i18n.ts`: en el modal de edición, select con categorías existentes para elegir, botón "Crear categoría" para agregar una nueva (cambia a input de texto), y chips para ver/quitar categorías asignadas a la app.
 - `src/app/App.tsx`, `src/app/app.css`: en el modal de edición, botones crear/cancelar apilados debajo del input/select y quitados los chips de categorías asignadas (una categoría por app); en las tarjetas de apps, la categoría se muestra al lado del título (Nombre | categoría).
 - `src/app/app.css`: select de categoría estilizado con tokens Kivora TC (fondo, borde, color, flecha personalizada); select e input texto con misma altura fija (42px) para evitar saltos al cambiar; en tarjetas, título y categoría en una sola línea con nowrap.
+- `src/app/App.tsx`, `src/app/app.css`, `src/lib/i18n.ts`: botón "Crear categoría" movido al header junto a Importar; al hacer clic abre un modal para crear una categoría nueva que se agrega a la lista de categorías disponibles en el select del modal de edición.
 
 ### Cambiado
 

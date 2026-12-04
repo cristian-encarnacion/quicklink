@@ -43,6 +43,8 @@ export function App() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [creatingCategory, setCreatingCategory] = useState(false);
   const [newCategoryValue, setNewCategoryValue] = useState("");
+  const [showCategoryModal, setShowCategoryModal] = useState(false);
+  const [userCategories, setUserCategories] = useState<string[]>([]);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const editReturnFocusRef = useRef<HTMLElement | null>(null);
 
@@ -57,7 +59,7 @@ export function App() {
   };
 
   const allCategorias = Array.from(
-    new Set(apps.flatMap((app) => app.categorias).filter(Boolean))
+    new Set([...apps.flatMap((app) => app.categorias), ...userCategories].filter(Boolean))
   ).sort();
 
   const filteredApps = apps.filter((app) => {
@@ -207,6 +209,26 @@ export function App() {
     if (!creatingCategory) setNewCategoryValue("");
   };
 
+  const handleOpenCategoryModal = () => {
+    setShowCategoryModal(true);
+  };
+
+  const handleCloseCategoryModal = () => {
+    setShowCategoryModal(false);
+    setNewCategoryValue("");
+  };
+
+  const handleCreateCategoryFromModal = () => {
+    const val = newCategoryValue.trim();
+    if (!val || userCategories.includes(val)) {
+      setNewCategoryValue("");
+      return;
+    }
+    setUserCategories([...userCategories, val]);
+    setNewCategoryValue("");
+    setShowCategoryModal(false);
+  };
+
   return (
     <div className={focused ? "app-shell app-shell--focused" : "app-shell"}>
       <TitleBar lang={lang} setLang={setLang} />
@@ -226,6 +248,9 @@ export function App() {
             </div>
             <button type="button" className="btn-primary" onClick={() => void handleImport()} disabled={importing}>
               {importing ? t(lang, "importando") : t(lang, "importar")}
+            </button>
+            <button type="button" className="btn-secondary" onClick={handleOpenCategoryModal}>
+              {t(lang, "crear-categoria")}
             </button>
           </div>
         </div>
@@ -452,6 +477,52 @@ export function App() {
               </button>
               <button type="button" className="btn-primary" onClick={() => void saveEdit()} disabled={savingEdit}>
                 {savingEdit ? t(lang, "guardando") : t(lang, "guardar")}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {showCategoryModal ? (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") handleCloseCategoryModal();
+          }}
+        >
+          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="create-category-title">
+            <h2 id="create-category-title" className="modal-title">{t(lang, "crear-categoria")}</h2>
+            <div className="field">
+              <label className="field-label" htmlFor="create-category-input">
+                {t(lang, "nombre-categoria")}
+              </label>
+              <input
+                id="create-category-input"
+                className="field-input"
+                value={newCategoryValue}
+                placeholder={t(lang, "nueva-categoria-placeholder")}
+                onChange={(e) => setNewCategoryValue(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") handleCreateCategoryFromModal();
+                }}
+                autoFocus
+              />
+              <p className="field-hint" aria-live="polite">
+                {t(lang, "categorias-hint")}
+              </p>
+            </div>
+            <div className="modal-actions">
+              <button type="button" className="btn-secondary" onClick={handleCloseCategoryModal}>
+                {t(lang, "cancelar")}
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={handleCreateCategoryFromModal}
+                disabled={!newCategoryValue.trim() || userCategories.includes(newCategoryValue.trim())}
+              >
+                {t(lang, "crear")}
               </button>
             </div>
           </div>
