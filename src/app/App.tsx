@@ -188,19 +188,21 @@ export function App() {
       <main className="app-main">
         <div className="app-header">
           <h1 className="app-title">QuickLink</h1>
-          <div className="search-container">
-            <input
-              id="search-apps"
-              className="field-input"
-              placeholder="Buscar por nombre o versión"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              aria-label="Buscar aplicaciones"
-            />
+          <div className="header-actions">
+            <div className="search-container">
+              <input
+                id="search-apps"
+                className="field-input"
+                placeholder="Buscar por nombre o versión"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                aria-label="Buscar aplicaciones"
+              />
+            </div>
+            <button type="button" className="btn-primary" onClick={() => void handleImport()} disabled={importing}>
+              {importing ? "Importando…" : "Importar"}
+            </button>
           </div>
-          <button type="button" className="btn-primary" onClick={() => void handleImport()} disabled={importing}>
-            {importing ? "Importando…" : "Importar"}
-          </button>
         </div>
         {warning ? (
           <p className="store-warning" role="status" aria-live="polite">
