@@ -30,7 +30,15 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Instalar Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: stable
+          cache: false
+
+      - name: Cachear dependencias de Rust
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
 
       - name: Instalar dependencias del sistema (Tauri Linux)
         run: |
@@ -54,7 +62,15 @@ jobs:
           cache: "npm"
 
       - name: Instalar Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: stable
+          cache: false
+
+      - name: Cachear dependencias de Rust
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
 
       - name: Instalar dependencias del sistema (Tauri Linux)
         run: |
@@ -71,9 +87,11 @@ jobs:
         run: npm run build
 
       - name: Construir paquetes Tauri
-        uses: tauri-apps/tauri-action@v0
+        uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: src-tauri
 
   release:
     needs: build-tauri
