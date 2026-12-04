@@ -12,6 +12,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 - `.github/workflows/ci.yml`: pipeline de GitHub Actions con lint (tsc), pruebas de backend (cargo test), build de Tauri (.AppImage, .deb, .rpm) y release automática en pushes a main.
 - `vitest.config.ts`, `src/test/setup.ts`, `src/lib/ipc.test.ts`, `src/app/App.test.tsx`: pruebas frontend con Vitest + React Testing Library (20 pruebas pasando).
 - `src/app/App.tsx`, `src/app/app.css`: campo de búsqueda y filtrado de aplicaciones por nombre o versión en la lista principal.
+- `src-tauri/src/services/integrity.rs`: computo y verificación de checksum SHA-256 de AppImages (4 pruebas unitarias).
+- `src-tauri/src/commands/apps.rs`: `import_app` almacena el checksum SHA-256; `open_app` verifica la integridad antes de lanzar; `update_app_version` recomputa el checksum tras reemplazar.
+- `src-tauri/src/store/schema.rs`: campo `checksum` en `AppEntry`.
+- `src-tauri/Cargo.toml`: dependencia `sha2` para criptografía de hashes.
 
 ### Cambiado
 
