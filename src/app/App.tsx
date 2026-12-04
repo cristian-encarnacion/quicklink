@@ -29,7 +29,9 @@ type EditState = {
 
 export function App() {
   const focused = useWindowFocus();
-  const [lang, setLang] = useState<Lang>("es");
+  const savedLang = localStorage.getItem('quicklink-lang');
+  const initialLang: Lang = (savedLang === 'es' || savedLang === 'en') ? savedLang : 'es';
+  const [lang, setLang] = useState<Lang>(initialLang);
   const [warning, setWarning] = useState<string | null>(null);
   const [apps, setApps] = useState<AppEntry[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -75,6 +77,10 @@ export function App() {
   useEffect(() => {
     void load();
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem('quicklink-lang', lang);
+  }, [lang]);
 
   const handleOpen = async (id: string) => {
     setError(null);
