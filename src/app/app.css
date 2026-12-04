@@ -72,6 +72,20 @@
   transform: translateY(-1px);
 }
 
+.titlebar-btn-lang {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.titlebar-btn-lang.es {
+  color: var(--ok);
+}
+
+.titlebar-btn-lang.en {
+  color: var(--warn);
+}
+
 .titlebar-control {
   display: grid;
   place-items: center;
