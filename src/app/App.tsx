@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  addCategory,
   getStoreStatus,
   importApp,
   listApps,
+  listCategories,
   openApp,
   pickAppImage,
   pickIcon,
@@ -51,9 +53,14 @@ export function App() {
 
   const load = async () => {
     try {
-      const [status, items] = await Promise.all([getStoreStatus(), listApps()]);
+      const [status, items, categories] = await Promise.all([
+        getStoreStatus(),
+        listApps(),
+        listCategories(),
+      ]);
       setWarning(status.warning);
       setApps(items);
+      setUserCategories(categories);
     } catch (e) {
       setError(t(lang, "error-cargar"));
     }
@@ -196,15 +203,21 @@ export function App() {
     setNewCategoryValue("");
   };
 
-  const handleCreateCategoryFromModal = () => {
+  const handleCreateCategoryFromModal = async () => {
     const val = newCategoryValue.trim();
-    if (!val || userCategories.includes(val)) {
+    const exists = allCategorias.some((cat) => cat.toLowerCase() === val.toLowerCase());
+    if (!val || exists) {
       setNewCategoryValue("");
       return;
     }
-    setUserCategories([...userCategories, val]);
-    setNewCategoryValue("");
-    setShowCategoryModal(false);
+    try {
+      const categories = await addCategory(val);
+      setUserCategories(categories);
+      setNewCategoryValue("");
+      setShowCategoryModal(false);
+    } catch (e) {
+      setError(t(lang, "error-crear-categoria"));
+    }
   };
 
   const handleSelectCategory = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -448,7 +461,7 @@ export function App() {
                 placeholder={t(lang, "nueva-categoria-placeholder")}
                 onChange={(e) => setNewCategoryValue(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") handleCreateCategoryFromModal();
+                  if (e.key === "Enter") void handleCreateCategoryFromModal();
                 }}
                 autoFocus
               />
@@ -463,8 +476,13 @@ export function App() {
               <button
                 type="button"
                 className="btn-primary"
-                onClick={handleCreateCategoryFromModal}
-                disabled={!newCategoryValue.trim() || userCategories.includes(newCategoryValue.trim())}
+                onClick={() => void handleCreateCategoryFromModal()}
+                disabled={
+                  !newCategoryValue.trim() ||
+                  allCategorias.some(
+                    (cat) => cat.toLowerCase() === newCategoryValue.trim().toLowerCase(),
+                  )
+                }
               >
                 {t(lang, "crear")}
               </button>

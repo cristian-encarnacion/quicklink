@@ -27,6 +27,14 @@ export async function listApps(): Promise<AppEntry[]> {
   return invoke<AppEntry[]>("list_apps");
 }
 
+export async function listCategories(): Promise<string[]> {
+  return invoke<string[]>("list_categories");
+}
+
+export async function addCategory(name: string): Promise<string[]> {
+  return invoke<string[]>("add_category", { name });
+}
+
 export async function openApp(id: string): Promise<void> {
   return invoke<void>("open_app", { id });
 }

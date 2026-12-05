@@ -5,11 +5,14 @@ import { App } from "./App";
 vi.mock("../lib/ipc", () => ({
   getStoreStatus: vi.fn(),
   listApps: vi.fn(),
+  listCategories: vi.fn(),
+  addCategory: vi.fn(),
   openApp: vi.fn(),
   importApp: vi.fn(),
   pickAppImage: vi.fn(),
   pickIcon: vi.fn(),
   updateApp: vi.fn(),
+  updateAppCategories: vi.fn(),
   updateAppVersion: vi.fn(),
   deleteApp: vi.fn(),
   confirmAction: vi.fn(),
@@ -30,8 +33,10 @@ vi.mock("@tauri-apps/api/window", () => ({
 }));
 
 import {
+  addCategory,
   getStoreStatus,
   listApps,
+  listCategories,
   openApp,
   importApp,
   pickAppImage,
@@ -40,6 +45,8 @@ import {
 
 const mockGetStoreStatus = getStoreStatus as ReturnType<typeof vi.fn>;
 const mockListApps = listApps as ReturnType<typeof vi.fn>;
+const mockListCategories = listCategories as ReturnType<typeof vi.fn>;
+const mockAddCategory = addCategory as ReturnType<typeof vi.fn>;
 const mockOpenApp = openApp as ReturnType<typeof vi.fn>;
 const mockImportApp = importApp as ReturnType<typeof vi.fn>;
 const mockPickAppImage = pickAppImage as ReturnType<typeof vi.fn>;
@@ -49,6 +56,8 @@ beforeEach(() => {
   vi.clearAllMocks();
   mockGetStoreStatus.mockResolvedValue({ warning: null });
   mockListApps.mockResolvedValue([]);
+  mockListCategories.mockResolvedValue([]);
+  mockAddCategory.mockResolvedValue([]);
   mockOpenApp.mockResolvedValue(undefined);
   mockImportApp.mockResolvedValue(undefined);
   mockPickAppImage.mockResolvedValue(null);
@@ -87,6 +96,34 @@ describe("App", () => {
     await waitFor(() =>
       expect(mockImportApp).toHaveBeenCalledWith("/ruta/app.AppImage")
     );
+  });
+
+  it("muestra las categorías persistidas al cargar", async () => {
+    mockListCategories.mockResolvedValue(["Trabajo"]);
+    render(<App />);
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Filtrar por Trabajo" })
+      ).not.toBeNull()
+    );
+  });
+
+  it("crea una categoría y la persiste con addCategory", async () => {
+    mockAddCategory.mockResolvedValue(["Trabajo"]);
+    render(<App />);
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Crear categoría" })
+      ).not.toBeNull()
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Crear categoría" }));
+    fireEvent.change(screen.getByLabelText("Nombre de categoría"), {
+      target: { value: "Trabajo" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Crear" }));
+
+    await waitFor(() => expect(mockAddCategory).toHaveBeenCalledWith("Trabajo"));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
   it("muestra advertencia cuando el store tiene warning", async () => {

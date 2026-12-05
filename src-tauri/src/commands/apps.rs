@@ -52,6 +52,25 @@ pub fn list_apps() -> Vec<AppEntry> {
     loaded.data.apps
 }
 
+/// Categorías creadas por el usuario, aunque todavía no estén asignadas a una app.
+#[tauri::command]
+pub fn list_categories() -> Vec<String> {
+    store::load(&config_dir()).data.categorias
+}
+
+#[tauri::command]
+pub fn add_category(name: String) -> Result<Vec<String>, String> {
+    let trimmed = name.trim();
+    if trimmed.is_empty() {
+        return Err("El nombre de la categoría no puede estar vacío".into());
+    }
+    let cfg = config_dir();
+    let mut data = store::load(&cfg).data;
+    store::add_category(&mut data, trimmed);
+    store::save(&cfg, &data).map_err(|e| e.to_string())?;
+    Ok(data.categorias)
+}
+
 #[tauri::command]
 pub fn open_app(id: String) -> Result<(), String> {
     let dir = config_dir();

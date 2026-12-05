@@ -28,6 +28,9 @@ pub struct StoreData {
     pub schema_version: u32,
     #[serde(default)]
     pub apps: Vec<AppEntry>,
+    /// Categorías creadas por el usuario que aún no están asignadas a ninguna app.
+    #[serde(default)]
+    pub categorias: Vec<String>,
 }
 
 impl Default for StoreData {
@@ -35,6 +38,7 @@ impl Default for StoreData {
         Self {
             schema_version: CURRENT_SCHEMA_VERSION,
             apps: Vec::new(),
+            categorias: Vec::new(),
         }
     }
 }

@@ -101,6 +101,24 @@ pub fn load(config_dir: &Path) -> StoreLoad {
     }
 }
 
+/// Añade una categoría al registro. Devuelve `true` si la categoría era nueva.
+/// Ignora valores vacíos y duplicados sin distinguir mayúsculas ni espacios sobrantes.
+pub fn add_category(data: &mut StoreData, name: &str) -> bool {
+    let trimmed = name.trim();
+    if trimmed.is_empty() {
+        return false;
+    }
+    if data
+        .categorias
+        .iter()
+        .any(|existing| existing.eq_ignore_ascii_case(trimmed))
+    {
+        return false;
+    }
+    data.categorias.push(trimmed.to_string());
+    true
+}
+
 fn read_and_validate(path: &Path) -> Result<StoreData, String> {
     let content = fs::read_to_string(path).map_err(|e| e.to_string())?;
     let data: StoreData = serde_json::from_str(&content).map_err(|e| e.to_string())?;
@@ -168,6 +186,7 @@ mod tests {
                 desktop_path: "/home/u/.local/share/applications/quicklink-app1.desktop".into(),
                 script_path: "/home/u/.config/quicklink/bin/app1.sh".into(),
             }],
+            categorias: vec![],
         }
     }
 
@@ -282,6 +301,39 @@ mod tests {
         let load = load(&dir);
         assert_eq!(load.data, StoreData::default());
         assert!(load.warning.is_none());
+        fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
+    fn legacy_store_without_categories_deserializes_with_empty_list() {
+        let content = serde_json::json!({
+            "schema_version": CURRENT_SCHEMA_VERSION,
+            "apps": []
+        });
+        let data: StoreData = serde_json::from_value(content).unwrap();
+        assert!(data.categorias.is_empty());
+    }
+
+    #[test]
+    fn add_category_trims_deduplicates_and_ignores_empty() {
+        let mut data = StoreData::default();
+        assert!(add_category(&mut data, "  Trabajo  "));
+        assert_eq!(data.categorias, vec!["Trabajo"]);
+        assert!(!add_category(&mut data, "trabajo"));
+        assert!(!add_category(&mut data, "   "));
+        assert_eq!(data.categorias, vec!["Trabajo"]);
+    }
+
+    #[test]
+    fn categories_round_trip_through_save_and_load() {
+        let dir = temp_config_dir("categorias");
+        let mut data = sample_data();
+        add_category(&mut data, "Utilidad");
+        save(&dir, &data).unwrap();
+
+        let loaded = load(&dir);
+        assert_eq!(loaded.data.categorias, vec!["Utilidad"]);
+        assert!(loaded.warning.is_none());
         fs::remove_dir_all(dir).ok();
     }
 }

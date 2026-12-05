@@ -65,6 +65,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     "confirm-eliminar-titulo": "Eliminar aplicación",
     "error-eliminar": "No se pudo eliminar la aplicación.",
     "error-guardar": "No se pudo guardar los cambios.",
+    "error-crear-categoria": "No se pudo crear la categoría.",
   },
   en: {
     // TitleBar
@@ -130,6 +131,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     "confirm-eliminar-titulo": "Delete application",
     "error-eliminar": "Could not delete application.",
     "error-guardar": "Could not save changes.",
+    "error-crear-categoria": "Could not create the category.",
   },
 };
 

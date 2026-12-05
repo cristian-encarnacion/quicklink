@@ -26,6 +26,8 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             crate::get_store_status,
             commands::apps::list_apps,
+            commands::apps::list_categories,
+            commands::apps::add_category,
             commands::apps::open_app,
             commands::apps::import_app,
             commands::apps::update_app,

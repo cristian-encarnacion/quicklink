@@ -3,6 +3,8 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   getStoreStatus,
   listApps,
+  listCategories,
+  addCategory,
   openApp,
   importApp,
   updateApp,
@@ -47,6 +49,24 @@ describe("ipc.ts", () => {
       mockInvoke.mockResolvedValue([]);
       await listApps();
       expect(mockInvoke).toHaveBeenCalledWith("list_apps");
+    });
+  });
+
+  describe("listCategories", () => {
+    it("llama a invoke con list_categories", async () => {
+      mockInvoke.mockResolvedValue([]);
+      await listCategories();
+      expect(mockInvoke).toHaveBeenCalledWith("list_categories");
+    });
+  });
+
+  describe("addCategory", () => {
+    it("llama a invoke con add_category y el nombre", async () => {
+      mockInvoke.mockResolvedValue(["Trabajo"]);
+      await addCategory("Trabajo");
+      expect(mockInvoke).toHaveBeenCalledWith("add_category", {
+        name: "Trabajo",
+      });
     });
   });
 
