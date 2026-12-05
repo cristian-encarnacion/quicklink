@@ -2,39 +2,38 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
-## [Sin publicar]
+## [1.1.0] - 2026-12-05
 
 ### Agregado
 
-- Archivo `.gitignore` en la raíz: ignora `node_modules/`, `dist/`, `src-tauri/target/`, `src-tauri/gen/`, `.env`, paquetes `.rpm`/`.deb`/`.AppImage`, y archivos de IDE y sistema operativo.
-- `AGENTS.md` reescrito con reglas del proyecto, estructura y flujo de trabajo (reemplaza la referencia a `.devmaker/` inexistente).
-- `CONTRIBUTING.md`: guía de contribución para el proyecto.
-- `.github/workflows/ci.yml`: pipeline de GitHub Actions con lint (tsc), pruebas de backend (cargo test), build de Tauri (.AppImage, .deb, .rpm) y release automática en pushes a main.
-- `vitest.config.ts`, `src/test/setup.ts`, `src/lib/ipc.test.ts`, `src/app/App.test.tsx`: pruebas frontend con Vitest + React Testing Library (20 pruebas pasando).
-- `src/app/App.tsx`, `src/app/app.css`: campo de búsqueda y filtrado de aplicaciones por nombre o versión en la lista principal.
-- `src-tauri/src/services/integrity.rs`: computo y verificación de checksum SHA-256 de AppImages (4 pruebas unitarias).
-- `src-tauri/src/commands/apps.rs`: `import_app` almacena el checksum SHA-256; `open_app` verifica la integridad antes de lanzar; `update_app_version` recomputa el checksum tras reemplazar.
-- `src-tauri/src/store/schema.rs`: campo `checksum` en `AppEntry`.
-- `src-tauri/Cargo.toml`: dependencia `sha2` para criptografía de hashes.
-- `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`, `src-tauri/src/lib.rs`: retirado el `tauri-plugin-updater` incompleto (sin clave pública, endpoint ni interfaz). Las actualizaciones se instalan manualmente.
-- `src-tauri/src/store/schema.rs`: campo `categorias` y `version_historial` en `AppEntry`.
-- `src-tauri/src/commands/apps.rs`: comando `update_app_categories`; `update_app_version` guarda la versión anterior en `version_historial` antes de reemplazar.
-- `src-tauri/src/store/mod.rs`: test actualizado con `categorias` y `version_historial`.
-- `src/lib/ipc.ts`: `categorias` y `version_historial` en `AppEntry`.
-- `src/app/App.tsx`, `src/app/app.css`: campo de categorías y visualización de historial de versiones en el modal de edición; etiquetas en tarjetas; filtrado por categoría.
-- `src/app/App.tsx`, `src/app/app.css`: buscador movido al header junto al botón Importar; eliminado label "Buscar aplicaciones".
-- `src/app/App.tsx`, `src/app/app.css`: barra de categorías con chips ("Todas" + categorías dinámicas) encima de la lista de apps para filtrar por categoría.
-- `src/lib/i18n.ts`: sistema de traducciones es/en con claves para todos los textos de la interfaz.
-- `src/app/TitleBar.tsx`, `src/app/App.tsx`, `src/lib/i18n.ts`: selector de idioma funcional que cambia el atributo `lang` del `<html>` y traduce todos los textos de la UI (tema, botones, modales, mensajes de error, etc.).
-- `src/app/App.tsx`: en el modal de edición se dejó solo el `<select>` de categorías existentes (sin input de texto ni botones crear/cancelar); el botón "Crear categoría" se mantiene solo en el header con su modal independiente.
-- `src/app/app.css`: select de categoría estilizado con tokens Kivora TC sin `!important` (selectores específicos `select.categoria-selector-select`); fondo, borde, color, flecha personalizada; select e input texto con misma altura fija (42px); en tarjetas, título y categoría en una sola línea con nowrap.
-- `src/app/App.tsx`, `src/app/app.css`, `src/lib/i18n.ts`: botón "Crear categoría" movido al header junto a Importar; al hacer clic abre un modal para crear una categoría nueva que se agrega a la lista de categorías disponibles en el select del modal de edición.
+- Búsqueda y filtrado de aplicaciones por nombre o versión.
+- Categorías por aplicación: asignación desde el diálogo de edición, chips de filtro encima de la lista y botón para crear categorías nuevas.
+- Historial de versiones por aplicación: al actualizar se conserva la versión anterior.
+- Verificación de integridad SHA-256 antes de abrir una aplicación; el checksum se calcula al importar y se recalcula al actualizar.
+- Interfaz bilingüe español/inglés con preferencia persistente.
+- Pruebas frontend con Vitest y React Testing Library (20 pruebas).
+- Pipeline de integración continua que ejecuta tipos, pruebas frontend y backend, formato de Rust y build de los paquetes Tauri.
+- Inyección del `postinst` del `.deb` en CI para refrescar la caché de íconos y `.desktop` al instalar.
+- Guía de contribución y metadatos del proyecto completos.
 
 ### Cambiado
 
-- `README.md`: eliminada referencia al plan `PLAN-QuickLink-Tauri.md` (no existe); ajustada sección de estructura.
-- `docs/arquitectura.md`: mapa de módulos actualizado con `useWindowFocus.ts` y `app.css`; eliminadas carpetas vacías (`src/components/`, `src/features/apps/`).
-- Carpetas vacías eliminadas: `src/components/` y `src/features/apps/`.
+- La release de CI ahora se publica solo al empujar un tag `v*` y adjunta los paquetes `.AppImage`, `.deb` y `.rpm`.
+- El proyecto usa **npm** como único gestor de paquetes; se eliminó `pnpm-lock.yaml`.
+- `README`, `docs/arquitectura.md` y las ADR describen el estado real de la aplicación (búsqueda, categorías, integridad, i18n e historial).
+- `AGENTS.md`, `CLAUDE.md` y `CONTRIBUTING.md` aclaran el ámbito del repositorio, el flujo de ramas y el uso de npm.
+- Versión del proyecto actualizada a `1.1.0`.
+
+### Corregido
+
+- Documentación con referencias a un plan y a «rebanadas» que ya no existen.
+- Formato de Rust pendiente (`cargo fmt`) que impedía validar el estilo en CI.
+- El release de CI descargaba artifacts que nadie subía y habría publicado una release vacía.
+
+### Eliminado
+
+- Auto-actualizador incompleto: plugin `tauri-plugin-updater`, comando `check_for_update` y configuración con clave pública y endpoints vacíos. Las actualizaciones se instalan manualmente.
+- Configuración de Andamio que no aplica a una aplicación Tauri.
 
 ## [1.0.0] - 2026-11-21
 
