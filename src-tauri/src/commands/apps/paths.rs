@@ -79,3 +79,51 @@ pub(super) fn ensure_managed_path(path_str: &str, base: &Path) -> Result<PathBuf
         Err("La ruta está fuera del directorio permitido".into())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn temp_base(name: &str) -> PathBuf {
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos();
+        let base = std::env::temp_dir().join(format!("quicklink-paths-{name}-{nanos}"));
+        std::fs::create_dir_all(&base).unwrap();
+        base
+    }
+
+    #[test]
+    fn accepts_children_and_missing_targets_inside_base() {
+        let base = temp_base("inside");
+        let existing = base.join("app.AppImage");
+        std::fs::write(&existing, b"x").unwrap();
+
+        assert_eq!(
+            ensure_managed_path(&existing.to_string_lossy(), &base).unwrap(),
+            existing.canonicalize().unwrap()
+        );
+        let missing = base.join("todavia-no-existe.AppImage");
+        assert_eq!(
+            ensure_managed_path(&missing.to_string_lossy(), &base).unwrap(),
+            missing
+        );
+        std::fs::remove_dir_all(base).ok();
+    }
+
+    #[test]
+    fn rejects_parent_traversal_outside_base() {
+        let base = temp_base("escape");
+        let outside = base.join("..").join("quicklink-fuera.AppImage");
+        assert!(ensure_managed_path(&outside.to_string_lossy(), &base).is_err());
+        std::fs::remove_dir_all(base).ok();
+    }
+
+    #[test]
+    fn rejects_absolute_path_outside_base() {
+        let base = temp_base("absolute");
+        assert!(ensure_managed_path("/etc/passwd", &base).is_err());
+        std::fs::remove_dir_all(base).ok();
+    }
+}

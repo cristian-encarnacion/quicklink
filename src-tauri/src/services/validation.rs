@@ -32,3 +32,29 @@ pub fn validate_user_name(name: &str) -> Result<(), String> {
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{is_allowed_icon_extension, validate_user_name};
+
+    #[test]
+    fn accepts_normal_names() {
+        assert!(validate_user_name("Firefox").is_ok());
+        assert!(validate_user_name("  Editor de Texto  ").is_ok());
+    }
+
+    #[test]
+    fn rejects_empty_and_unsafe_names() {
+        assert!(validate_user_name("   ").is_err());
+        assert!(validate_user_name("nombre.").is_err());
+        assert!(validate_user_name("a/b").is_err());
+        assert!(validate_user_name("CON").is_err());
+    }
+
+    #[test]
+    fn icon_extensions_are_case_insensitive() {
+        assert!(is_allowed_icon_extension("PNG"));
+        assert!(is_allowed_icon_extension("svg"));
+        assert!(!is_allowed_icon_extension("exe"));
+    }
+}
