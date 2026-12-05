@@ -1,17 +1,8 @@
 {
   "id": "principal",
   "nombre": "Diagrama principal",
+  "descripcion": "Arquitectura de QuickLink: interfaz React, IPC, backend Rust, servicios, store y flujos.",
   "nodes": [
-    {
-      "id": "principal",
-      "position": {
-        "x": 642.3049956981743,
-        "y": -115.06963551286428
-      },
-      "data": {
-        "label": "Usuario"
-      }
-    },
     {
       "id": "usuario",
       "position": {
@@ -69,7 +60,7 @@
         "y": 287.0506661082741
       },
       "data": {
-        "label": "Servicios (copy, metadata, icons, launcher_script, desktop_entry, validation)"
+        "label": "Servicios (copy, metadata, icons, launcher_script, desktop_entry, integrity, validation)"
       }
     },
     {
@@ -161,6 +152,16 @@
       "data": {
         "label": "Flujo: Eliminar aplicación"
       }
+    },
+    {
+      "id": "flujo_editar",
+      "position": {
+        "x": 620.0,
+        "y": -120.0
+      },
+      "data": {
+        "label": "Flujo: Editar app, categorías e historial"
+      }
     }
   ],
   "edges": [
@@ -247,7 +248,13 @@
       "source": "app",
       "target": "flujo_eliminar",
       "label": "ejecuta"
+    },
+    {
+      "id": "e15",
+      "source": "app",
+      "target": "flujo_editar",
+      "label": "ejecuta"
     }
   ],
-  "actualizadoEn": "2026-12-04T21:14:27.413639274+00:00"
+  "actualizadoEn": "2026-12-05T05:15:29.263560488+00:00"
 }
