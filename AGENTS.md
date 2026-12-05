@@ -1,10 +1,15 @@
 # Contexto del proyecto (Dev Maker)
 
 > Generado automáticamente desde `.devmaker/`. Consulta archivos individuales bajo demanda según la tarea.
+>
+> **Correcciones locales de QuickLink:** si Dev Maker regenera este archivo, vuelve a aplicar las reglas de ámbito, ramas, gestor de paquetes y estilo de la sección «Flujo de trabajo».
 
 ## Proyecto
 - **Nombre:** quicklink
+- **Descripción:** QuickLink: gestor de AppImages para Linux con Tauri 2, Rust, React 19, TypeScript y Vite. Este repositorio es el proyecto activo: `src/` (frontend) y `src-tauri/` (backend) son código propio y se editan aquí. La prohibición de tocar código de Dev Maker aplica a su propio repositorio, no a QuickLink. Gestor de paquetes: npm. Ramas: una por cambio.
 - **Estado:** activo
+- **Stack:** Tauri 2, Rust, React 19, TypeScript, Vite, Vitest
+- **Comandos:** `build`: `npm run build` · `dev`: `npm run dev` · `format`: `cargo fmt` · `tauri-build`: `npm run tauri build` · `tauri-dev`: `npm run tauri dev` · `test`: `npm test` · `test-backend`: `cd src-tauri && cargo test`
 
 ## Recursos en `.devmaker/` (carga bajo demanda)
 Si necesitas detalle de una regla, skill o design system, lee su archivo en `.devmaker/` o consulta el MCP `dev-maker` únicamente cuando la tarea lo requiera.
@@ -35,8 +40,13 @@ Si necesitas detalle de una regla, skill o design system, lee su archivo en `.de
 
 - **Diagramas** (`.devmaker/diagramas/`, MCP `diagramas_listar` / `diagrama_obtener`): `principal` (Diagrama principal).
 
-## Flujo de trabajo en Dev Maker
-- **Trabajo directo en el proyecto:** trabaja dentro de la carpeta actual; no crees worktrees ni ramas paralelas.
+## Flujo de trabajo en QuickLink
+- **Ámbito:** trabaja solo dentro de este repositorio. Aquí `src/` y `src-tauri/` son código propio de QuickLink y sí se editan. La prohibición de tocar código o datos internos aplica al producto Dev Maker (su repositorio, sus `crates/` y `dev-maker.db`), no a este proyecto.
+- **Ramas:** cada cambio va en una rama propia (`tipo/nombre`, por ejemplo `chore/orden-p0`). Nunca trabajes directamente sobre `main`. Usa ramas normales con `git switch -c`; no crees worktrees adicionales.
+- **Commits:** un commit por cambio lógico; añade archivos por nombre. El `git push` lo hace el usuario, no el agente.
+- **Gestor de paquetes:** usa **npm** y `package-lock.json`. No uses pnpm, yarn ni crees otros lockfiles.
+- **Estilo:** TypeScript/JS con 2 espacios; Rust con `rustfmt`.
+- **Comprobaciones antes de terminar:** `npx tsc --noEmit`, `npm test`, `cd src-tauri && cargo test` y `cd src-tauri && cargo fmt --check`.
 - **Modularidad y buenas prácticas:** mantén archivos pequeños (máximo 300-400 líneas), aplica responsabilidad única (SOLID), evita tipos opacos y añade pruebas al modificar contratos.
+- **Rust / Cargo:** ejecuta `cargo check` incremental tras cada módulo; evita múltiples `cargo check`/`test` en paralelo sobre el mismo `target/`.
 - **MCP `dev-maker`:** usa sus herramientas para tareas, diagramas, BD, reglas, skills y diseño; no simules herramientas inexistentes.
-- **Límite estricto:** trabaja solo dentro de este proyecto. Prohibido leer/modificar/invocar código o datos internos de Dev Maker (`crates/*`, `src-tauri/*`, `src/*`, `dev-maker.db`).

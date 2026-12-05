@@ -5,8 +5,9 @@ Gracias por interesarte en contribuir a QuickLink. Este documento explica cómo 
 ## Antes de empezar
 
 1. Lee `AGENTS.md` para conocer el contexto del proyecto y sus reglas.
-2. Crea una rama aparte para cada cambio (rama de feature, fix, docs, etc.). Nunca trabajes directamente sobre `main`.
+2. Crea una rama aparte para cada cambio (rama de feature, fix, docs, etc.). Nunca trabajes directamente sobre `main`. Usa una rama normal con `git switch -c`; no crees worktrees adicionales.
 3. Cada cambio lógico va en su propio commit. Añade los archivos por nombre (`git add archivo`) y haz `git commit`.
+4. Usa npm y `package-lock.json`; no mezcles pnpm ni yarn.
 
 ## Cómo contribuir
 
@@ -45,8 +46,9 @@ Si tu cambio afecta al comportamiento, rutas, comandos o empaquetado, actualiza:
 
 ### 4. Pruebas
 
-- Frontend: `npm run build` (incluye `tsc` y `vite build`)
+- Frontend: `npm test` y `npm run build` (incluye `tsc` y `vite build`)
 - Backend: `cd src-tauri && cargo test`
+- Formato: `cd src-tauri && cargo fmt --check`
 
 ### 5. Commit y pull request
 
