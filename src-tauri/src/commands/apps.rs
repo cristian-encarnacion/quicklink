@@ -1,4 +1,6 @@
-use crate::services::{copy, desktop_entry, icons, integrity, launcher_script, metadata, validation};
+use crate::services::{
+    copy, desktop_entry, icons, integrity, launcher_script, metadata, validation,
+};
 use crate::store;
 use crate::store::schema::{AppEntry, StoreData};
 use std::path::{Path, PathBuf};
