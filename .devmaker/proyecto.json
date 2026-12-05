@@ -1,8 +1,23 @@
 {
   "nombre": "quicklink",
-  "descripcion": "",
+  "descripcion": "QuickLink: gestor de AppImages para Linux con Tauri 2, Rust, React 19, TypeScript y Vite. Este repositorio es el proyecto activo: `src/` (frontend) y `src-tauri/` (backend) son código propio y se editan aquí. La prohibición de tocar código de Dev Maker aplica a su propio repositorio, no a QuickLink. Gestor de paquetes: npm. Ramas: una por cambio.",
   "fecha": "2026-12-04",
   "estado": "activo",
-  "stack": [],
-  "comandos": {}
+  "stack": [
+    "Tauri 2",
+    "Rust",
+    "React 19",
+    "TypeScript",
+    "Vite",
+    "Vitest"
+  ],
+  "comandos": {
+    "tauri-dev": "npm run tauri dev",
+    "test-backend": "cd src-tauri && cargo test",
+    "tauri-build": "npm run tauri build",
+    "format": "cargo fmt",
+    "dev": "npm run dev",
+    "test": "npm test",
+    "build": "npm run build"
+  }
 }
