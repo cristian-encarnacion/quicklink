@@ -2,7 +2,7 @@
 
 QuickLink es una aplicación de escritorio para Linux que gestiona archivos `.AppImage`: importa aplicaciones, las copia a una ubicación administrada, crea accesos en el menú y permite abrirlas, editarlas, actualizarlas y eliminarlas sin modificar el archivo original.
 
-> Versión actual: **1.1.0**. Antes de instalar, revisa [Estado de pruebas](#estado-de-pruebas).
+> Versión actual: **1.2.0**. Antes de instalar, revisa [Estado de pruebas](#estado-de-pruebas).
 
 ## Funcionalidades
 
@@ -13,7 +13,7 @@ QuickLink es una aplicación de escritorio para Linux que gestiona archivos `.Ap
 - **Actualizar** la versión reemplazando la copia administrada y conservando el nombre y el ícono personalizados; las versiones anteriores quedan en el historial.
 - **Eliminar** la copia, el ícono, el script y el acceso al menú administrados, con confirmación.
 - **Buscar y filtrar** por nombre, versión o categoría.
-- **Categorías** por aplicación, con filtros y chips en la lista.
+- **Categorías** por aplicación, con filtros y chips en la lista. Las categorías creadas se guardan aunque todavía no estén asignadas a una aplicación.
 - **Idioma** español/inglés con preferencia persistente.
 - **Tema** claro/oscuro.
 

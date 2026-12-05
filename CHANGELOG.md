@@ -2,6 +2,25 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
+## [1.2.0] - 2026-12-05
+
+### Agregado
+
+- Las categorías creadas por el usuario se guardan en el registro y sobreviven a reinicios, aunque todavía no estén asignadas a ninguna aplicación.
+- Pruebas de las funciones de filtrado y agregación de categorías, de la copia atómica y de la validación de nombres y rutas administradas.
+
+### Cambiado
+
+- `App.tsx` se dividió en componentes pequeños (`AppHeader`, `AppList`, `CategoryBar`, `EditAppModal`, `CreateCategoryModal`) y funciones puras en `filterApps.ts`.
+- `commands/apps.rs` se dividió en módulos por responsabilidad (`list`, `categories`, `open`, `import`, `update`, `delete`, `paths`).
+- Los comandos de importar, abrir, actualizar y eliminar se ejecutan fuera del hilo principal para no congelar la interfaz.
+- Versión del proyecto actualizada a `1.2.0`.
+
+### Corregido
+
+- La copia de un AppImage fallida ya no deja una copia parcial ni destruye la versión anterior: se escribe en un temporal, se sincroniza y se renombra al destino.
+- Las categorías recién creadas ya no desaparecen al reiniciar la aplicación.
+
 ## [1.1.0] - 2026-12-05
 
 ### Agregado
