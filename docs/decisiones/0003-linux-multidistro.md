@@ -19,5 +19,5 @@ Orientar la aplicación a **Linux** con distribución en paquetes **`.AppImage`,
 ## Consecuencias
 
 - Se debe probar el comportamiento (incluido WebKitGTK) en las distros objetivo de cada paquete.
-- El paquete `.rpm` declarará `fuse-libs` como dependencia (rebanada R8) para soportar el arranque alternativo sin FUSE.
+- El paquete `.rpm` declara `fuse-libs` como dependencia para soportar el arranque alternativo sin FUSE.
 - La arquitectura prepara una interfaz de plataforma común aunque hoy solo exista la implementación Linux.

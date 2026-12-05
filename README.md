@@ -2,7 +2,20 @@
 
 QuickLink es una aplicación de escritorio para Linux que gestiona archivos `.AppImage`: importa aplicaciones, las copia a una ubicación administrada, crea accesos en el menú y permite abrirlas, editarlas, actualizarlas y eliminarlas sin modificar el archivo original.
 
-> Estado: rebanadas R0–R9 implementadas. Antes de instalar, revisa [Estado de pruebas](#estado-de-pruebas).
+> Versión actual: **1.1.0**. Antes de instalar, revisa [Estado de pruebas](#estado-de-pruebas).
+
+## Funcionalidades
+
+- **Importar** un `.AppImage`: copia el archivo a `~/Applications`, extrae nombre, versión, ícono y `StartupWMClass`, crea el acceso al menú y registra la app. El archivo original no se mueve ni se borra.
+- **Abrir** mediante el `.desktop` administrado (con `gio launch`), con reintento automático sin FUSE 2.
+- **Verificar integridad**: calcula y comprueba el checksum SHA-256 del AppImage antes de abrirlo.
+- **Editar** nombre e ícono, o restablecer el ícono predeterminado.
+- **Actualizar** la versión reemplazando la copia administrada y conservando el nombre y el ícono personalizados; las versiones anteriores quedan en el historial.
+- **Eliminar** la copia, el ícono, el script y el acceso al menú administrados, con confirmación.
+- **Buscar y filtrar** por nombre, versión o categoría.
+- **Categorías** por aplicación, con filtros y chips en la lista.
+- **Idioma** español/inglés con preferencia persistente.
+- **Tema** claro/oscuro.
 
 ## Requisitos para ejecutar
 
@@ -67,10 +80,11 @@ Si el sistema no tiene FUSE 2:
 ## Uso
 
 1. Pulsa **Importar** y elige un archivo `.AppImage`. QuickLink copia el archivo a `~/Applications`, extrae nombre, versión e ícono, crea el acceso en el menú y registra la app. El archivo original no se mueve ni se borra.
-2. **Abrir** ejecuta el AppImage mediante el script administrado.
-3. **Editar** cambia el nombre y el ícono (PNG, SVG, SVGZ, XPM, JPG, JPEG, WEBP, ICO, BMP) o restablece el ícono predeterminado.
-4. **Actualizar** reemplaza la copia administrada por un AppImage nuevo y conserva el nombre y el ícono personalizados.
+2. **Abrir** lanza el `.desktop` administrado con `gio launch`; si `gio` no está disponible, ejecuta el script administrado. Antes de lanzar, verifica el checksum SHA-256 del AppImage.
+3. **Editar** cambia el nombre y el ícono (PNG, SVG, SVGZ, XPM, JPG, JPEG, WEBP, ICO, BMP) o restablece el ícono predeterminado. En el mismo diálogo puedes asignar categorías y consultar el historial de versiones.
+4. **Actualizar** reemplaza la copia administrada por un AppImage nuevo y conserva el nombre, el ícono y las categorías personalizadas.
 5. **Eliminar** borra la copia, el ícono, el script y el acceso al menú administrados. Pide confirmación.
+6. Usa el **buscador** y los **chips de categoría** para filtrar la lista. El botón de idioma alterna español/inglés y recuerda la elección.
 
 ## Rutas de datos
 
@@ -88,6 +102,7 @@ Requisitos: Node.js, npm, Rust estable, Cargo y las dependencias de sistema de T
 ```bash
 npm install
 npm run tauri dev
+npm test
 npm run build
 cd src-tauri && cargo test
 ```
@@ -113,7 +128,7 @@ Cuando exista un canal de publicación, se puede reintroducir el updater con su 
 ## Estado de pruebas
 
 - **Fedora 44:** los tres paquetes se generaron. Se verificó que el `.rpm` declara `fuse-libs` y que el `.deb` conserva sus dependencias de WebKitGTK/GTK y recomienda `libfuse2`.
-- **Instalación real:** no se instalaron los paquetes con el gestor de paquetes del sistema en esta máquina; la verificación se hizo sobre los paquetes generados. Ver el informe de la rebanada R8.
+- **Instalación real:** no se instalaron los paquetes con el gestor de paquetes del sistema en esta máquina; la verificación se hizo sobre los paquetes generados.
 - **Debian/Ubuntu:** el `.deb` se generó, pero no se instaló ni se ejecutó en una distro de esa familia.
 - **AppImage fuera de Fedora:** no probado.
 - La prueba de instalación y ejecución en al menos dos familias de distros sigue pendiente.
@@ -123,6 +138,7 @@ Cuando exista un canal de publicación, se puede reintroducir el updater con su 
 - `src/`: interfaz (React + TypeScript + Vite).
   - `src/app/`: arranque y componentes base.
   - `src/lib/ipc.ts`: único lugar que llama a `invoke`.
+  - `src/lib/i18n.ts`: traducciones español/inglés.
   - `src/styles/tokens.css`: tokens de estilo (Kivora TC).
 - `src-tauri/`: backend en Rust y configuración de Tauri.
 - `scripts/sync-version.mjs`: sincroniza la versión entre `package.json` y `Cargo.toml`.
@@ -131,4 +147,4 @@ Cuando exista un canal de publicación, se puede reintroducir el updater con su 
 
 ## Licencia
 
-MIT licence
+MIT.
