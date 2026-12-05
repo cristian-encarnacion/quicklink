@@ -10,7 +10,14 @@ y pide. Las decisiones de diseño están en [docs/decisiones/](decisiones/).
 | Archivo | Responsabilidad |
 |---|---|
 | `src/main.tsx` | Arranque de React y carga de tokens de estilo. |
-| `src/app/App.tsx` | Lista de apps, búsqueda, filtro por categoría y flujos de importar, abrir, editar, actualizar, eliminar, crear categoría e historial de versiones. |
+| `src/app/App.tsx` | Estado y flujos de la pantalla; compone los componentes y llama a `ipc.ts`. |
+| `src/app/AppHeader.tsx` | Cabecera: buscador, botón Importar y creación de categorías. |
+| `src/app/AppList.tsx` | Lista de aplicaciones con sus acciones (abrir, editar, actualizar, eliminar). |
+| `src/app/CategoryBar.tsx` | Chips para filtrar por categoría. |
+| `src/app/EditAppModal.tsx` | Diálogo de edición: nombre, categoría, historial e ícono. |
+| `src/app/CreateCategoryModal.tsx` | Diálogo para crear una categoría. |
+| `src/app/filterApps.ts` | Filtrado y agregación de categorías como funciones puras. |
+| `src/app/types.ts` | Tipos compartidos de la interfaz (`EditState`). |
 | `src/app/TitleBar.tsx` | Barra de título propia: arrastre de ventana, tema, selector de idioma y controles de ventana. |
 | `src/app/useWindowFocus.ts` | Detecta si la ventana tiene el foco del sistema. |
 | `src/app/app.css` | Estilos de componentes (tarjetas, botones, modales, barra de título). |
@@ -23,9 +30,16 @@ y pide. Las decisiones de diseño están en [docs/decisiones/](decisiones/).
 | Módulo | Responsabilidad |
 |---|---|
 | `lib.rs` | Registro de comandos Tauri y comando `get_store_status` (aviso del registro). |
-| `commands/apps.rs` | Comandos expuestos a la interfaz y validación de rutas administradas. Incluye `list_apps`, `open_app`, `import_app`, `update_app`, `update_app_categories`, `update_app_version` y `delete_app`. |
-| `store/` | Registro JSON: esquema, lectura tolerante, escritura atómica y `.bak`. `AppEntry` guarda `categorias`, `version_historial`, `checksum` y `startup_wm_class`. |
-| `services/copy.rs` | Copia del AppImage y permisos de ejecución. |
+| `commands/apps/mod.rs` | Comandos expuestos a la interfaz; los pesados se marcan `async` y delegan en los submódulos. |
+| `commands/apps/paths.rs` | Directorios administrados, generación de ids y `ensure_managed_path`. |
+| `commands/apps/list.rs` | `list_apps` y `list_categories`. |
+| `commands/apps/categories.rs` | `add_category` y `update_app_categories`. |
+| `commands/apps/open.rs` | `open_app` y lanzamiento mediante el `.desktop`. |
+| `commands/apps/import.rs` | `import_app`. |
+| `commands/apps/update.rs` | `update_app` y `update_app_version`. |
+| `commands/apps/delete.rs` | `delete_app`. |
+| `store/` | Registro JSON: esquema, lectura tolerante, escritura atómica y `.bak`. `AppEntry` guarda `categorias`, `version_historial`, `checksum` y `startup_wm_class`; `StoreData.categorias` guarda las categorías creadas por el usuario. |
+| `services/copy.rs` | Copia atómica del AppImage y permisos de ejecución. |
 | `services/metadata.rs` | Extracción tolerante de nombre, versión, ícono y `StartupWMClass` desde el AppImage. |
 | `services/icons.rs` | Copia y borrado de íconos administrados. |
 | `services/launcher_script.rs` | Script de lanzamiento con reintento sin FUSE. |
@@ -42,7 +56,9 @@ y pide. Las decisiones de diseño están en [docs/decisiones/](decisiones/).
 
 1. Verifica que el archivo exista y tenga extensión `.AppImage`.
 2. Calcula el checksum SHA-256 del archivo de origen y genera un id.
-3. Copia el archivo a `~/Applications/<id>.AppImage`.
+3. Copia el archivo a `~/Applications/<id>.AppImage` de forma atómica
+   (temporal en el mismo directorio + `rename`); si falla, no deja una copia
+   parcial ni toca una versión anterior.
 4. Extrae metadatos de forma tolerante; copia el ícono a `~/.config/quicklink/icons/`.
 5. Escribe el script en `~/.config/quicklink/bin/<id>.sh` y el `.desktop` en
    `~/.local/share/applications/quicklink-<id>.desktop`.
@@ -74,7 +90,8 @@ El archivo original no se mueve ni se modifica.
 `update_app_version`:
 
 1. Valida que el archivo nuevo sea un `.AppImage` existente.
-2. Reemplaza la copia administrada y vuelve a extraer solo la versión.
+2. Reemplaza la copia administrada de forma atómica y vuelve a extraer solo la
+   versión.
 3. Añade la versión anterior a `version_historial` (sin duplicados).
 4. Recalcula el checksum SHA-256 del nuevo AppImage.
 5. Regenera el script y el `.desktop`, conservando el nombre, el ícono y las
@@ -91,18 +108,35 @@ El archivo original no se mueve ni se modifica.
 
 ### Categorías
 
+`add_category`:
+
+1. Normaliza el nombre (recorta espacios) y rechaza valores vacíos.
+2. Lo añade a `StoreData.categorias` si no existe, sin distinguir mayúsculas.
+3. Guarda el registro de forma atómica y devuelve la lista actualizada.
+
 `update_app_categories`:
 
 1. Busca la aplicación por id.
 2. Reemplaza su lista de `categorias` y guarda el registro de forma atómica.
 
-La interfaz muestra los chips de categoría y filtra en memoria; la creación de
-categorías nuevas se mantiene en el estado de la sesión.
+La interfaz combina las categorías asignadas a las apps con las guardadas en
+`StoreData.categorias`, y filtra en memoria. Las categorías nuevas sobreviven a
+reinicios aunque todavía no estén asignadas a ninguna aplicación.
 
 ### Buscar y filtrar
 
-El buscador y los chips de categoría se resuelven en `App.tsx` sobre la lista
-que devuelve `list_apps`. No hay consulta adicional al backend.
+El buscador y los chips de categoría se resuelven con las funciones puras de
+`src/app/filterApps.ts` sobre la lista que devuelve `list_apps`. No hay consulta
+adicional al backend.
+
+## Concurrencia y atomicidad
+
+- `open_app`, `import_app`, `update_app`, `update_app_version` y `delete_app`
+  usan `#[tauri::command(async)]`: corren en el pool de hilos y no bloquean la
+  interfaz mientras copian archivos o extraen metadatos.
+- `services/copy.rs` escribe en un temporal del mismo directorio, lo sincroniza
+  a disco y lo mueve con `rename`. Una copia fallida conserva el archivo anterior.
+- El registro se escribe con temporal + `rename` y mantiene un `.bak`.
 
 ### Eliminar
 

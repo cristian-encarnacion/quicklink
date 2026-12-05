@@ -50,7 +50,7 @@
         "y": 143.36210252409936
       },
       "data": {
-        "label": "Comandos Tauri (apps.rs)"
+        "label": "Comandos Tauri (commands/apps)"
       }
     },
     {
@@ -256,5 +256,5 @@
       "label": "ejecuta"
     }
   ],
-  "actualizadoEn": "2026-12-05T05:15:29.263560488+00:00"
+  "actualizadoEn": "2026-12-05T05:29:30.272992967+00:00"
 }
