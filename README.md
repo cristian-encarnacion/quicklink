@@ -104,14 +104,11 @@ La versión vive en `package.json`. `tauri.conf.json` la lee desde ahí y `npm r
 npm version <nueva-versión>
 ```
 
-## Firma (pendiente)
+## Actualizaciones automáticas
 
-La firma de los artefactos de actualización no está activada. Cuando exista un canal de publicación, se configuran estas variables de entorno en el entorno de compilación (nunca en el repositorio):
+QuickLink **no incluye** auto-actualizaciones por ahora. El plugin `tauri-plugin-updater` se retiró porque no había clave pública, endpoint de publicación ni interfaz que lo usara. Las versiones nuevas se distribuyen e instalan manualmente.
 
-- `TAURI_SIGNING_PRIVATE_KEY`: contenido de la clave privada o su ruta.
-- `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`: contraseña de la clave.
-
-La clave se genera con `npx tauri signer generate`. Los paquetes actuales se instalan manualmente, sin actualizaciones firmadas.
+Cuando exista un canal de publicación, se puede reintroducir el updater con su clave pública (`TAURI_SIGNING_PRIVATE_KEY`) y su endpoint, y documentar el flujo en esta sección.
 
 ## Estado de pruebas
 

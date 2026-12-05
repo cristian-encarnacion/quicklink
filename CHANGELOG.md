@@ -16,7 +16,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 - `src-tauri/src/commands/apps.rs`: `import_app` almacena el checksum SHA-256; `open_app` verifica la integridad antes de lanzar; `update_app_version` recomputa el checksum tras reemplazar.
 - `src-tauri/src/store/schema.rs`: campo `checksum` en `AppEntry`.
 - `src-tauri/Cargo.toml`: dependencia `sha2` para criptografía de hashes.
-- `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`, `src-tauri/src/lib.rs`: `tauri-plugin-updater` v2 configurado con comando `check_for_update` para auto-updates firmados (se activa con `TAURI_SIGNING_PRIVATE_KEY` y canal de publicación).
+- `src-tauri/Cargo.toml`, `src-tauri/tauri.conf.json`, `src-tauri/src/lib.rs`: retirado el `tauri-plugin-updater` incompleto (sin clave pública, endpoint ni interfaz). Las actualizaciones se instalan manualmente.
 - `src-tauri/src/store/schema.rs`: campo `categorias` y `version_historial` en `AppEntry`.
 - `src-tauri/src/commands/apps.rs`: comando `update_app_categories`; `update_app_version` guarda la versión anterior en `version_historial` antes de reemplazar.
 - `src-tauri/src/store/mod.rs`: test actualizado con `categorias` y `version_historial`.
