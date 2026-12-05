@@ -71,7 +71,8 @@ pub fn add_category(name: String) -> Result<Vec<String>, String> {
     Ok(data.categorias)
 }
 
-#[tauri::command]
+// Ejecuta fuera del hilo principal: extrae metadatos y lanza un proceso.
+#[tauri::command(async)]
 pub fn open_app(id: String) -> Result<(), String> {
     let dir = config_dir();
     let mut loaded = store::load(&dir);
@@ -142,7 +143,8 @@ fn launch_desktop_entry(desktop_path: &Path, script_path: &Path) -> Result<(), S
     }
 }
 
-#[tauri::command]
+// Copia y extrae metadatos de un AppImage: puede tardar varios segundos.
+#[tauri::command(async)]
 pub fn import_app(source_path: String) -> Result<AppEntry, String> {
     let source = PathBuf::from(&source_path);
     if !source.exists() {
@@ -235,7 +237,7 @@ pub fn import_app(source_path: String) -> Result<AppEntry, String> {
     Ok(entry)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn update_app(
     id: String,
     name: String,
@@ -330,7 +332,8 @@ pub fn update_app_categories(id: String, categorias: Vec<String>) -> Result<AppE
     Ok(entry)
 }
 
-#[tauri::command]
+// Reemplaza el AppImage administrado y vuelve a extraer metadatos: operación pesada.
+#[tauri::command(async)]
 pub fn update_app_version(id: String, source_path: String) -> Result<AppEntry, String> {
     let source = PathBuf::from(&source_path);
     if !source.exists() {
@@ -436,7 +439,7 @@ fn ensure_managed_path(path_str: &str, base: &PathBuf) -> Result<PathBuf, String
     }
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_app(id: String) -> Result<(), String> {
     let cfg = config_dir();
     let loaded = store::load(&cfg);
