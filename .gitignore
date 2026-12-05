@@ -16,6 +16,9 @@ src-tauri/gen/
 .opencode/
 .claude/
 
+# Dev Maker: resumen de Andamio no aplica a este proyecto (se regenera)
+.devmaker/andamio-resumen.json
+
 # Sistemas operativos
 .DS_Store
 Thumbs.db
