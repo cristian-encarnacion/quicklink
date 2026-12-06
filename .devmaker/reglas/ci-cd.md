@@ -29,7 +29,7 @@ Todo workflow de pull request termina con este job, que pide la revisión de Cod
       pull-requests: write
     steps:
       - name: Pedir revisión a CodeRabbit
-        run: gh pr comment "${{ github.event.pull_request.number }}" --body "@coderabbitai review"
+        run: gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body "@coderabbitai review"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
@@ -37,4 +37,5 @@ Todo workflow de pull request termina con este job, que pide la revisión de Cod
 - `needs: test` debe apuntar al job de pruebas real del workflow. Si se llama distinto, ajusta el nombre.
 - El job solo tiene sentido en `pull_request`. Si el workflow también corre en `push`, añade `if: github.event_name == "pull_request"`.
 - No cambies el cuerpo del comentario: CodeRabbit se activa con `@coderabbitai review`.
+- No hace falta `actions/checkout` en este job: `--repo "${{ github.repository }}"` indica a `gh` sobre qué repositorio comentar y evita el error `fatal: not a git repository` en un workspace sin checkout.
 El contenido mínimo de `.coderabbit.yaml` está en la regla `CodeRabbit`.

@@ -140,6 +140,6 @@ jobs:
       pull-requests: write
     steps:
       - name: Pedir revisión a CodeRabbit
-        run: gh pr comment "${{ github.event.pull_request.number }}" --body "@coderabbitai review"
+        run: gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body "@coderabbitai review"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
