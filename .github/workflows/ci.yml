@@ -131,3 +131,15 @@ jobs:
         with:
           files: artifacts/**/*
           generate_release_notes: true
+
+  coderabbit:
+    needs: [lint-y-tipos, pruebas-backend]
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Pedir revisión a CodeRabbit
+        run: gh pr comment "${{ github.event.pull_request.number }}" --body "@coderabbitai review"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
