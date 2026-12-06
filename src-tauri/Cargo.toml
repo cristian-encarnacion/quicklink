@@ -1,6 +1,6 @@
 [package]
 name = "quicklink"
-version = "1.2.0"
+version = "1.2.1"
 description = "Gestor de AppImages para Linux"
 authors = ["Kivora TC"]
 edition = "2024"

@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
+## [1.2.1] - 2026-12-06
+
+### Corregido
+
+- El pipeline de CI vuelve a ejecutar las pruebas del frontend: los jobs usan Node.js 24, compatible con Vitest 5 y jsdom 31, y `package.json` declara la versión mínima de Node.
+
 ## [1.2.0] - 2026-12-05
 
 ### Agregado

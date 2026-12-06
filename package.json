@@ -1,8 +1,11 @@
 {
   "name": "quicklink",
   "private": true,
-  "version": "1.2.0",
+  "version": "1.2.1",
   "type": "module",
+  "engines": {
+    "node": ">=22.22.2"
+  },
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/sync-version.mjs --check",
