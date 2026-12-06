@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
+## [1.2.2] - 2026-12-06
+
+### Cambiado
+
+- Reglas, skills y design systems de Dev Maker ajustados al proyecto: se deshabilitan Docker, backend de servicios, base de datos, IA, móvil, offline-first y privacidad de datos, y se conserva solo Kivora TC como sistema de diseño.
+- `AGENTS.md` y `CLAUDE.md` regenerados con las correcciones locales de QuickLink.
+
+### Corregido
+
+- `engines.node` usa el rango admitido por jsdom 31 y se actualiza Vite a 8.4.1, que elimina la vulnerabilidad alta detectada por `npm audit`.
+- Se añaden `.coderabbit.yaml` y el job final de CodeRabbit al CI, conforme a las reglas del proyecto.
+
 ## [1.2.1] - 2026-12-06
 
 ### Corregido
