@@ -12,7 +12,6 @@ QuickLink es una aplicación de escritorio para Linux que gestiona archivos `.Ap
 - **Editar** nombre e ícono, o restablecer el ícono predeterminado.
 - **Actualizar** la versión reemplazando la copia administrada y conservando el nombre y el ícono personalizados; las versiones anteriores quedan en el historial.
 - **Eliminar** la copia, el ícono, el script y el acceso al menú administrados, con confirmación.
-- **Buscar y filtrar** por nombre, versión o categoría.
 - **Categorías** por aplicación, con filtros y chips en la lista. Las categorías creadas se guardan aunque todavía no estén asignadas a una aplicación.
 - **Idioma** español/inglés con preferencia persistente.
 - **Tema** claro/oscuro.
@@ -84,7 +83,7 @@ Si el sistema no tiene FUSE 2:
 3. **Editar** cambia el nombre y el ícono (PNG, SVG, SVGZ, XPM, JPG, JPEG, WEBP, ICO, BMP) o restablece el ícono predeterminado. En el mismo diálogo puedes asignar categorías y consultar el historial de versiones.
 4. **Actualizar** reemplaza la copia administrada por un AppImage nuevo y conserva el nombre, el ícono y las categorías personalizadas.
 5. **Eliminar** borra la copia, el ícono, el script y el acceso al menú administrados. Pide confirmación.
-6. Usa el **buscador** y los **chips de categoría** para filtrar la lista. El botón de idioma alterna español/inglés y recuerda la elección.
+6. Usa los **chips de categoría** para filtrar la lista. El botón de idioma alterna español/inglés y recuerda la elección.
 
 ## Rutas de datos
 

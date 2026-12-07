@@ -22,28 +22,16 @@ describe("filterApps", () => {
     app({ id: "editor", name: "Editor de Texto", version: "2.0.0", categorias: ["Trabajo"] }),
   ];
 
-  it("devuelve todas las apps sin búsqueda ni categoría", () => {
-    expect(filterApps(apps, "", null)).toHaveLength(2);
-  });
-
-  it("filtra por nombre sin distinguir mayúsculas", () => {
-    expect(filterApps(apps, "calculadora", null).map((a) => a.id)).toEqual(["calc"]);
-  });
-
-  it("filtra por versión", () => {
-    expect(filterApps(apps, "2.0.0", null).map((a) => a.id)).toEqual(["editor"]);
-  });
-
-  it("filtra por texto de categoría", () => {
-    expect(filterApps(apps, "trabajo", null).map((a) => a.id)).toEqual(["editor"]);
+  it("devuelve todas las apps cuando no hay categoría seleccionada", () => {
+    expect(filterApps(apps, null)).toHaveLength(2);
   });
 
   it("filtra por categoría seleccionada", () => {
-    expect(filterApps(apps, "", "Utilidad").map((a) => a.id)).toEqual(["calc"]);
+    expect(filterApps(apps, "Utilidad").map((a) => a.id)).toEqual(["calc"]);
   });
 
-  it("combina búsqueda y categoría", () => {
-    expect(filterApps(apps, "editor", "Utilidad")).toEqual([]);
+  it("devuelve vacío cuando ninguna app coincide con la categoría", () => {
+    expect(filterApps(apps, "Juegos")).toEqual([]);
   });
 });
 
