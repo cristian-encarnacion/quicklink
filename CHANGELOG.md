@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
+## [Sin publicar]
+
+### Cambiado
+
+- El CI es más rápido: los pull requests ya no empaquetan la app, `main` construye solo el `.deb` y los tags `v*` generan los tres formatos. Se cancelan las ejecuciones antiguas y se cachean las dependencias del sistema.
+
 ## [1.2.2] - 2026-12-06
 
 ### Cambiado
