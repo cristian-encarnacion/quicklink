@@ -1,6 +1,6 @@
 # Contexto del proyecto (Dev Maker)
 
-> Generado automáticamente desde `.devmaker/`. Consulta archivos individuales bajo demanda según la tarea.
+> Generado automáticamente desde `.devmaker/`. No edites este archivo manualmente; para notas persistentes entre sesiones usa `.devmaker/MEMORIA.md`, `AGENTS.md` o `CLAUDE.md`.
 
 ## Proyecto
 - **Nombre:** quicklink
@@ -58,6 +58,7 @@ Si necesitas detalle de una regla, skill o design system, lee su archivo en `.de
 
 ## Flujo de trabajo en Dev Maker
 - **Reglas, skills y diseño:** respeta `.devmaker/reglas/`, `.devmaker/skills/`, `.devmaker/design-systems/` y `.devmaker/planificacion/` usando el MCP `dev-maker` (`reglas_activas`, `planificacion_listar`) antes de editar.
+- **Memoria persistente entre sesiones:** `.devmaker/CONTEXTO.md` se regenera automáticamente (no lo edites directamente). Guarda y actualiza hallazgos de arquitectura, convenciones, comandos verificados y progreso en `.devmaker/MEMORIA.md` (o en tus notas de `AGENTS.md` / `CLAUDE.md`); Dev Maker nunca sobrescribe esos archivos.
 - **Modularidad y buenas prácticas:** mantén archivos pequeños (máximo 300-400 líneas), aplica responsabilidad única (SOLID), evita tipos opacos y añade pruebas al modificar contratos.
 - **MCP `dev-maker`:** usa sus herramientas para tareas, diagramas, planificación, BD, reglas, skills y diseño; no simules herramientas inexistentes.
 - **Alcance en Terminal:** estás en modo programador con acceso completo al proyecto (editar archivos, git, shell y pruebas); el modo solo lectura aplica únicamente al Agente Planificador. Únicas reglas: usa las herramientas del MCP `dev-maker` cuando corresponda y NO leas ni modifiques código o datos internos propios de la aplicación Dev Maker (`dev-maker.db` o su bóveda) fuera de este repositorio.
