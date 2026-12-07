@@ -1,0 +1,250 @@
+{
+  "id": "modelo-datos-store",
+  "nombre": "Modelo de datos: quicklink-store.json",
+  "descripcion": "Estructura StoreData/AppEntry, rutas de archivos, escritura atómica, copia .bak y recuperación ante corrupción.",
+  "nodes": [
+    {
+      "id": "file",
+      "position": {
+        "x": 100.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "quicklink-store.json",
+        "categoria": "data",
+        "detalle": "~/.config/quicklink/quicklink-store.json"
+      }
+    },
+    {
+      "id": "bak",
+      "position": {
+        "x": 100.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "quicklink-store.json.bak",
+        "categoria": "data",
+        "detalle": "copia de la última versión válida"
+      }
+    },
+    {
+      "id": "tmp",
+      "position": {
+        "x": 100.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "quicklink-store.json.tmp",
+        "categoria": "data",
+        "detalle": "temporal; se renombra al guardar"
+      }
+    },
+    {
+      "id": "load",
+      "position": {
+        "x": 350.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "store::load",
+        "categoria": "backend",
+        "detalle": "lee, valida schema_version y cae a .bak/defaults"
+      }
+    },
+    {
+      "id": "save",
+      "position": {
+        "x": 350.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "store::save",
+        "categoria": "backend",
+        "detalle": "copia previa a .bak, escribe tmp, fsync y rename"
+      }
+    },
+    {
+      "id": "storeData",
+      "position": {
+        "x": 600.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "StoreData",
+        "categoria": "model",
+        "detalle": "schema_version: u32, apps: AppEntry[], categorias: String[]"
+      }
+    },
+    {
+      "id": "appEntry",
+      "position": {
+        "x": 850.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "AppEntry",
+        "categoria": "model",
+        "detalle": "id, name, version, icon_path, startup_wm_class, checksum"
+      }
+    },
+    {
+      "id": "entryPaths",
+      "position": {
+        "x": 850.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Rutas de la app",
+        "categoria": "model",
+        "detalle": "appimage_path, desktop_path, script_path"
+      }
+    },
+    {
+      "id": "entryLists",
+      "position": {
+        "x": 850.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Listas de la app",
+        "categoria": "model",
+        "detalle": "categorias[] y version_historial[]"
+      }
+    },
+    {
+      "id": "globalCats",
+      "position": {
+        "x": 600.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Categorías globales",
+        "categoria": "model",
+        "detalle": "StoreData.categorias; se referencian por nombre"
+      }
+    },
+    {
+      "id": "status",
+      "position": {
+        "x": 600.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "StoreStatus.warning",
+        "categoria": "frontend",
+        "detalle": "aviso si el registro se recuperó o reinició"
+      }
+    },
+    {
+      "id": "schema",
+      "position": {
+        "x": 350.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "CURRENT_SCHEMA_VERSION",
+        "categoria": "model",
+        "detalle": "versión 1; se rechaza cualquier otra"
+      }
+    },
+    {
+      "id": "recovery",
+      "position": {
+        "x": 100.0,
+        "y": 700.0
+      },
+      "data": {
+        "label": "Recuperación",
+        "categoria": "process",
+        "detalle": "registro dañado → .bak válido o StoreData::default()"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "load",
+      "target": "file",
+      "label": "lee principal"
+    },
+    {
+      "id": "e2",
+      "source": "load",
+      "target": "bak",
+      "label": "fallback"
+    },
+    {
+      "id": "e3",
+      "source": "load",
+      "target": "storeData",
+      "label": "deserializa"
+    },
+    {
+      "id": "e4",
+      "source": "load",
+      "target": "schema",
+      "label": "valida versión"
+    },
+    {
+      "id": "e5",
+      "source": "load",
+      "target": "recovery",
+      "label": "si falla"
+    },
+    {
+      "id": "e6",
+      "source": "recovery",
+      "target": "status",
+      "label": "warning"
+    },
+    {
+      "id": "e7",
+      "source": "storeData",
+      "target": "appEntry",
+      "label": "apps[]"
+    },
+    {
+      "id": "e8",
+      "source": "appEntry",
+      "target": "entryPaths",
+      "label": "archivos gestionados"
+    },
+    {
+      "id": "e9",
+      "source": "appEntry",
+      "target": "entryLists",
+      "label": "categorías e historial"
+    },
+    {
+      "id": "e10",
+      "source": "storeData",
+      "target": "globalCats",
+      "label": "categorias[]"
+    },
+    {
+      "id": "e11",
+      "source": "entryLists",
+      "target": "globalCats",
+      "label": "referencia"
+    },
+    {
+      "id": "e12",
+      "source": "save",
+      "target": "tmp",
+      "label": "escribe temporal"
+    },
+    {
+      "id": "e13",
+      "source": "save",
+      "target": "file",
+      "label": "rename"
+    },
+    {
+      "id": "e14",
+      "source": "save",
+      "target": "bak",
+      "label": "copia previa"
+    }
+  ],
+  "actualizadoEn": "2026-12-07T16:13:12.109173441+00:00"
+}

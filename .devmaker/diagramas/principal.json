@@ -1,7 +1,227 @@
 {
   "id": "principal",
-  "nombre": "Diagrama principal",
-  "nodes": [],
-  "edges": [],
-  "actualizadoEn": "2026-12-06T21:24:35.004682278+00:00"
+  "nombre": "Mapa general QuickLink",
+  "descripcion": "Vista de conjunto: UI React, IPC tipado, backend Rust/Tauri, store JSON, archivos administrados, empaquetado, CI y documentación.",
+  "nodes": [
+    {
+      "id": "usuario",
+      "type": "input",
+      "position": {
+        "x": 100.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Usuario",
+        "categoria": "actor",
+        "detalle": "Gestiona AppImages desde la ventana de QuickLink"
+      }
+    },
+    {
+      "id": "ui",
+      "position": {
+        "x": 350.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Interfaz React + TypeScript",
+        "categoria": "frontend",
+        "detalle": "src/app/, src/lib/i18n.ts, tokens Kivora TC"
+      }
+    },
+    {
+      "id": "ipc",
+      "position": {
+        "x": 600.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "IPC tipado",
+        "categoria": "bridge",
+        "detalle": "src/lib/ipc.ts — único lugar que llama invoke"
+      }
+    },
+    {
+      "id": "rust",
+      "position": {
+        "x": 850.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Backend Rust (Tauri 2)",
+        "categoria": "backend",
+        "detalle": "commands/apps + services + store + platform"
+      }
+    },
+    {
+      "id": "store",
+      "position": {
+        "x": 850.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Registro JSON",
+        "categoria": "data",
+        "detalle": "quicklink-store.json + .bak; escritura atómica"
+      }
+    },
+    {
+      "id": "fs",
+      "position": {
+        "x": 1100.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Archivos administrados",
+        "categoria": "infra",
+        "detalle": "~/Applications, icons, bin, .desktop"
+      }
+    },
+    {
+      "id": "tauri",
+      "position": {
+        "x": 350.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Tauri 2 Runtime",
+        "categoria": "runtime",
+        "detalle": "WebKitGTK, plugin dialog, ventana principal"
+      }
+    },
+    {
+      "id": "security",
+      "position": {
+        "x": 1100.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Seguridad",
+        "categoria": "process",
+        "detalle": "ensure_managed_path, checksum SHA-256, rutas administradas"
+      }
+    },
+    {
+      "id": "build",
+      "position": {
+        "x": 600.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Empaquetado",
+        "categoria": "infra",
+        "detalle": ".AppImage, .deb y .rpm; postinstall Linux"
+      }
+    },
+    {
+      "id": "ci",
+      "position": {
+        "x": 350.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "CI GitHub Actions",
+        "categoria": "process",
+        "detalle": "tsc, npm test, cargo test/fmt, tauri build"
+      }
+    },
+    {
+      "id": "docs",
+      "position": {
+        "x": 100.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Documentación",
+        "categoria": "docs",
+        "detalle": "README, CHANGELOG, docs/arquitectura, ADR"
+      }
+    },
+    {
+      "id": "devmaker",
+      "position": {
+        "x": 100.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Dev Maker",
+        "categoria": "process",
+        "detalle": "reglas, skills, design systems, planificación"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "usuario",
+      "target": "ui",
+      "label": "usa la interfaz"
+    },
+    {
+      "id": "e2",
+      "source": "ui",
+      "target": "ipc",
+      "label": "wrappers tipados"
+    },
+    {
+      "id": "e3",
+      "source": "ipc",
+      "target": "rust",
+      "label": "invoke"
+    },
+    {
+      "id": "e4",
+      "source": "rust",
+      "target": "store",
+      "label": "lee/escribe registro"
+    },
+    {
+      "id": "e5",
+      "source": "rust",
+      "target": "fs",
+      "label": "administra archivos"
+    },
+    {
+      "id": "e6",
+      "source": "tauri",
+      "target": "ui",
+      "label": "renderiza webview"
+    },
+    {
+      "id": "e7",
+      "source": "tauri",
+      "target": "rust",
+      "label": "aloja los comandos"
+    },
+    {
+      "id": "e8",
+      "source": "build",
+      "target": "fs",
+      "label": "instala paquetes"
+    },
+    {
+      "id": "e9",
+      "source": "ci",
+      "target": "build",
+      "label": "verifica y construye"
+    },
+    {
+      "id": "e10",
+      "source": "security",
+      "target": "rust",
+      "label": "valida rutas y checksum"
+    },
+    {
+      "id": "e11",
+      "source": "security",
+      "target": "store",
+      "label": "escritura atómica y .bak"
+    },
+    {
+      "id": "e12",
+      "source": "devmaker",
+      "target": "docs",
+      "label": "guía reglas y contexto"
+    }
+  ],
+  "actualizadoEn": "2026-12-07T16:12:04.677261413+00:00"
 }

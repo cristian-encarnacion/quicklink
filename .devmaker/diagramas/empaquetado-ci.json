@@ -1,0 +1,238 @@
+{
+  "id": "empaquetado-ci",
+  "nombre": "Empaquetado, versión y CI",
+  "descripcion": "Cadena de versión única, build de Tauri, paquetes .AppImage/.deb/.rpm, postinstalación Linux, CI de GitHub Actions y distribución manual sin updater.",
+  "nodes": [
+    {
+      "id": "package",
+      "position": {
+        "x": 100.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "package.json (versión única)",
+        "categoria": "version",
+        "detalle": "fuente de verdad de la versión"
+      }
+    },
+    {
+      "id": "sync",
+      "position": {
+        "x": 350.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "sync-version.mjs",
+        "categoria": "version",
+        "detalle": "sincroniza src-tauri/Cargo.toml; --check falla si difiere"
+      }
+    },
+    {
+      "id": "frontend",
+      "position": {
+        "x": 100.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "npm run build",
+        "categoria": "build",
+        "detalle": "prebuild checks + tsc + vite build"
+      }
+    },
+    {
+      "id": "tauri",
+      "position": {
+        "x": 350.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "tauri build",
+        "categoria": "build",
+        "detalle": "compila Rust y empaqueta la app"
+      }
+    },
+    {
+      "id": "bundles",
+      "position": {
+        "x": 600.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Paquetes Linux",
+        "categoria": "dist",
+        "detalle": ".AppImage, .deb y .rpm"
+      }
+    },
+    {
+      "id": "postinstall",
+      "position": {
+        "x": 850.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Postinstalación",
+        "categoria": "dist",
+        "detalle": "postinstall-linux.sh e inject-deb-postinst.sh"
+      }
+    },
+    {
+      "id": "ci-front",
+      "position": {
+        "x": 100.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "CI: tipos y pruebas web",
+        "categoria": "ci",
+        "detalle": "npm ci, tsc --noEmit, npm test"
+      }
+    },
+    {
+      "id": "ci-rust",
+      "position": {
+        "x": 350.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "CI: backend Rust",
+        "categoria": "ci",
+        "detalle": "cargo fmt --check y cargo test"
+      }
+    },
+    {
+      "id": "ci-build",
+      "position": {
+        "x": 600.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "CI: build Tauri",
+        "categoria": "ci",
+        "detalle": "compila el bundle en Ubuntu con WebKitGTK"
+      }
+    },
+    {
+      "id": "tag",
+      "position": {
+        "x": 850.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Tag v* / GitHub Release",
+        "categoria": "release",
+        "detalle": "dispara el workflow; publicación de artefactos"
+      }
+    },
+    {
+      "id": "install",
+      "position": {
+        "x": 600.0,
+        "y": 700.0
+      },
+      "data": {
+        "label": "Instalación manual",
+        "categoria": "release",
+        "detalle": "el usuario instala el paquete; sin auto-update"
+      }
+    },
+    {
+      "id": "pending",
+      "position": {
+        "x": 350.0,
+        "y": 700.0
+      },
+      "data": {
+        "label": "Firma y updater",
+        "categoria": "process",
+        "detalle": "pendientes: sin claves ni canal de publicación"
+      }
+    },
+    {
+      "id": "fuse",
+      "position": {
+        "x": 850.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "FUSE 2",
+        "categoria": "infra",
+        "detalle": ".rpm depende de fuse-libs; .deb recomienda libfuse2"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "package",
+      "target": "sync",
+      "label": "versión"
+    },
+    {
+      "id": "e2",
+      "source": "package",
+      "target": "frontend",
+      "label": "build"
+    },
+    {
+      "id": "e3",
+      "source": "sync",
+      "target": "tauri",
+      "label": "Cargo.toml al día"
+    },
+    {
+      "id": "e4",
+      "source": "frontend",
+      "target": "tauri",
+      "label": "dist listo"
+    },
+    {
+      "id": "e5",
+      "source": "tauri",
+      "target": "bundles",
+      "label": "empaqueta"
+    },
+    {
+      "id": "e6",
+      "source": "bundles",
+      "target": "postinstall",
+      "label": "caché de íconos y menú"
+    },
+    {
+      "id": "e7",
+      "source": "fuse",
+      "target": "bundles",
+      "label": "dependencia / recomendación"
+    },
+    {
+      "id": "e8",
+      "source": "ci-front",
+      "target": "ci-build",
+      "label": "aprobado"
+    },
+    {
+      "id": "e9",
+      "source": "ci-rust",
+      "target": "ci-build",
+      "label": "aprobado"
+    },
+    {
+      "id": "e10",
+      "source": "ci-build",
+      "target": "tag",
+      "label": "artefactos"
+    },
+    {
+      "id": "e11",
+      "source": "tag",
+      "target": "install",
+      "label": "release manual"
+    },
+    {
+      "id": "e12",
+      "source": "pending",
+      "target": "tag",
+      "label": "cuando exista canal"
+    }
+  ],
+  "actualizadoEn": "2026-12-07T16:13:36.621006381+00:00"
+}

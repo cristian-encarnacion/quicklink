@@ -1,0 +1,269 @@
+{
+  "id": "flujo-actualizar-app",
+  "nombre": "Flujo: Editar y actualizar AppImage",
+  "descripcion": "Dos rutas de update.rs: editar nombre/ícono y reemplazar la versión del AppImage conservando nombre e ícono e historial.",
+  "nodes": [
+    {
+      "id": "usuario",
+      "type": "input",
+      "position": {
+        "x": 100.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Usuario",
+        "categoria": "actor",
+        "detalle": "Edita una app o elige una versión nueva"
+      }
+    },
+    {
+      "id": "applist",
+      "position": {
+        "x": 350.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "AppList / AppCard",
+        "categoria": "frontend",
+        "detalle": "formulario de edición y picker de AppImage"
+      }
+    },
+    {
+      "id": "ipc",
+      "position": {
+        "x": 600.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "IPC: update_app*",
+        "categoria": "bridge",
+        "detalle": "update_app y update_app_version"
+      }
+    },
+    {
+      "id": "command",
+      "position": {
+        "x": 600.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Comando update.rs",
+        "categoria": "backend",
+        "detalle": "valida id y aplica la acción solicitada"
+      }
+    },
+    {
+      "id": "validation",
+      "position": {
+        "x": 850.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Validación",
+        "categoria": "service",
+        "detalle": "nombre de usuario y extensión del ícono"
+      }
+    },
+    {
+      "id": "icons",
+      "position": {
+        "x": 850.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Gestión de ícono",
+        "categoria": "service",
+        "detalle": "keep / reset / set; borra íconos administrados"
+      }
+    },
+    {
+      "id": "copy",
+      "position": {
+        "x": 850.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Reemplazar AppImage",
+        "categoria": "service",
+        "detalle": "copia sobre <id>.AppImage (copy.rs)"
+      }
+    },
+    {
+      "id": "integrity",
+      "position": {
+        "x": 600.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Nuevo checksum",
+        "categoria": "service",
+        "detalle": "SHA-256 del AppImage reemplazado"
+      }
+    },
+    {
+      "id": "metadata",
+      "position": {
+        "x": 350.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Reextraer metadatos",
+        "categoria": "service",
+        "detalle": "versión y StartupWMClass nuevos"
+      }
+    },
+    {
+      "id": "history",
+      "position": {
+        "x": 100.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Historial de versiones",
+        "categoria": "model",
+        "detalle": "guarda la versión anterior si no está ya"
+      }
+    },
+    {
+      "id": "writer",
+      "position": {
+        "x": 100.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Reescribir lanzador y .desktop",
+        "categoria": "service",
+        "detalle": "launcher_script y desktop_entry"
+      }
+    },
+    {
+      "id": "store",
+      "position": {
+        "x": 350.0,
+        "y": 700.0
+      },
+      "data": {
+        "label": "store::save",
+        "categoria": "backend",
+        "detalle": "guarda AppEntry actualizada de forma atómica"
+      }
+    },
+    {
+      "id": "result",
+      "position": {
+        "x": 600.0,
+        "y": 700.0
+      },
+      "data": {
+        "label": "Resultado en la UI",
+        "categoria": "frontend",
+        "detalle": "tarjeta actualizada con nombre, ícono o versión"
+      }
+    },
+    {
+      "id": "error",
+      "position": {
+        "x": 850.0,
+        "y": 700.0
+      },
+      "data": {
+        "label": "Error controlado",
+        "categoria": "process",
+        "detalle": "app no encontrada, nombre o ícono inválidos"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "usuario",
+      "target": "applist",
+      "label": "abre edición"
+    },
+    {
+      "id": "e2",
+      "source": "applist",
+      "target": "ipc",
+      "label": "updateApp / updateAppVersion"
+    },
+    {
+      "id": "e3",
+      "source": "ipc",
+      "target": "command",
+      "label": "invoke"
+    },
+    {
+      "id": "e4",
+      "source": "command",
+      "target": "validation",
+      "label": "valida entrada"
+    },
+    {
+      "id": "e5",
+      "source": "validation",
+      "target": "icons",
+      "label": "editar nombre/ícono"
+    },
+    {
+      "id": "e6",
+      "source": "validation",
+      "target": "copy",
+      "label": "actualizar versión"
+    },
+    {
+      "id": "e7",
+      "source": "copy",
+      "target": "integrity",
+      "label": "copia completada"
+    },
+    {
+      "id": "e8",
+      "source": "integrity",
+      "target": "metadata",
+      "label": "checksum recalculado"
+    },
+    {
+      "id": "e9",
+      "source": "metadata",
+      "target": "history",
+      "label": "versión previa al historial"
+    },
+    {
+      "id": "e10",
+      "source": "icons",
+      "target": "writer",
+      "label": "ícono resuelto"
+    },
+    {
+      "id": "e11",
+      "source": "history",
+      "target": "writer",
+      "label": "metadatos listos"
+    },
+    {
+      "id": "e12",
+      "source": "writer",
+      "target": "store",
+      "label": "archivos reescritos"
+    },
+    {
+      "id": "e13",
+      "source": "store",
+      "target": "result",
+      "label": "AppEntry devuelta"
+    },
+    {
+      "id": "e14",
+      "source": "validation",
+      "target": "error",
+      "label": "inválido"
+    },
+    {
+      "id": "e15",
+      "source": "copy",
+      "target": "error",
+      "label": "fallo de copia"
+    }
+  ],
+  "actualizadoEn": "2026-12-07T16:13:36.606055838+00:00"
+}

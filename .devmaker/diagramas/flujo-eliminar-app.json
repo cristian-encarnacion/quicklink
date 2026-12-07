@@ -1,0 +1,233 @@
+{
+  "id": "flujo-eliminar-app",
+  "nombre": "Flujo: Eliminar AppImage",
+  "descripcion": "Secuencia de delete_app: confirmación, validación de rutas administradas, borrado de archivos y guardado atómico del store sin la entrada.",
+  "nodes": [
+    {
+      "id": "usuario",
+      "type": "input",
+      "position": {
+        "x": 100.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Usuario",
+        "categoria": "actor",
+        "detalle": "Pulsa Eliminar en una tarjeta"
+      }
+    },
+    {
+      "id": "applist",
+      "position": {
+        "x": 350.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "AppList (React)",
+        "categoria": "frontend",
+        "detalle": "src/app/AppList.tsx"
+      }
+    },
+    {
+      "id": "confirm",
+      "position": {
+        "x": 600.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "confirmAction",
+        "categoria": "bridge",
+        "detalle": "diálogo del sistema; cancelar aborta"
+      }
+    },
+    {
+      "id": "ipc",
+      "position": {
+        "x": 350.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "IPC: deleteApp(id)",
+        "categoria": "bridge",
+        "detalle": "src/lib/ipc.ts → invoke"
+      }
+    },
+    {
+      "id": "command",
+      "position": {
+        "x": 600.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Comando delete_app",
+        "categoria": "backend",
+        "detalle": "src-tauri/src/commands/apps/delete.rs"
+      }
+    },
+    {
+      "id": "store",
+      "position": {
+        "x": 850.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Store JSON",
+        "categoria": "data",
+        "detalle": "busca AppEntry por id"
+      }
+    },
+    {
+      "id": "paths",
+      "position": {
+        "x": 850.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "ensure_managed_path",
+        "categoria": "backend",
+        "detalle": "valida AppImage, script, .desktop e ícono"
+      }
+    },
+    {
+      "id": "desktopcheck",
+      "position": {
+        "x": 1100.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Verifica .desktop",
+        "categoria": "backend",
+        "detalle": "debe ser quicklink-<id>.desktop"
+      }
+    },
+    {
+      "id": "delete",
+      "position": {
+        "x": 1100.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Borra archivos administrados",
+        "categoria": "service",
+        "detalle": "AppImage, script, .desktop e ícono"
+      }
+    },
+    {
+      "id": "save",
+      "position": {
+        "x": 850.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "store::save",
+        "categoria": "backend",
+        "detalle": "quita la entrada y guarda atómico"
+      }
+    },
+    {
+      "id": "result",
+      "position": {
+        "x": 600.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "UI: recarga lista",
+        "categoria": "frontend",
+        "detalle": "la app desaparece de QuickLink"
+      }
+    },
+    {
+      "id": "error",
+      "position": {
+        "x": 1100.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Error controlado",
+        "categoria": "process",
+        "detalle": "ruta fuera de directorio o .desktop ajeno"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "usuario",
+      "target": "applist",
+      "label": "clic Eliminar"
+    },
+    {
+      "id": "e2",
+      "source": "applist",
+      "target": "confirm",
+      "label": "pide confirmación"
+    },
+    {
+      "id": "e3",
+      "source": "confirm",
+      "target": "ipc",
+      "label": "confirmado"
+    },
+    {
+      "id": "e4",
+      "source": "ipc",
+      "target": "command",
+      "label": "invoke"
+    },
+    {
+      "id": "e5",
+      "source": "command",
+      "target": "store",
+      "label": "busca entrada"
+    },
+    {
+      "id": "e6",
+      "source": "command",
+      "target": "paths",
+      "label": "valida rutas"
+    },
+    {
+      "id": "e7",
+      "source": "paths",
+      "target": "desktopcheck",
+      "label": "comprueba .desktop"
+    },
+    {
+      "id": "e8",
+      "source": "desktopcheck",
+      "target": "delete",
+      "label": "todo válido"
+    },
+    {
+      "id": "e9",
+      "source": "delete",
+      "target": "save",
+      "label": "archivos borrados"
+    },
+    {
+      "id": "e10",
+      "source": "save",
+      "target": "result",
+      "label": "lista actualizada"
+    },
+    {
+      "id": "e11",
+      "source": "paths",
+      "target": "error",
+      "label": "ruta inválida"
+    },
+    {
+      "id": "e12",
+      "source": "desktopcheck",
+      "target": "error",
+      "label": ".desktop no corresponde"
+    },
+    {
+      "id": "e13",
+      "source": "confirm",
+      "target": "result",
+      "label": "cancelado"
+    }
+  ],
+  "actualizadoEn": "2026-12-07T16:12:04.708307017+00:00"
+}

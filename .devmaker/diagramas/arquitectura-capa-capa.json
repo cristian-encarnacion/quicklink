@@ -1,0 +1,220 @@
+{
+  "id": "arquitectura-capa-capa",
+  "nombre": "Arquitectura por capas QuickLink",
+  "descripcion": "Diagrama de capas: frontend React/Tauri, IPC, comandos Rust, servicios y store JSON",
+  "nodes": [
+    {
+      "id": "frontend",
+      "position": {
+        "x": 100.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Frontend (React + TypeScript + Vite)",
+        "categoria": "frontend",
+        "detalle": "src/app/, src/lib/, src/styles/\nUI, i18n, filtrado, IPC wrappers"
+      }
+    },
+    {
+      "id": "ipc",
+      "position": {
+        "x": 350.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Capa IPC (Tauri invoke)",
+        "categoria": "bridge",
+        "detalle": "src/lib/ipc.ts — wrappers tipados\nNingún archivo llama invoke directamente"
+      }
+    },
+    {
+      "id": "commands",
+      "position": {
+        "x": 600.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Comandos Tauri (Rust)",
+        "categoria": "backend",
+        "detalle": "src-tauri/src/commands/apps/\nlist_apps, import_app, open_app, update_app, delete_app, etc."
+      }
+    },
+    {
+      "id": "services",
+      "position": {
+        "x": 600.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Servicios de dominio (Rust)",
+        "categoria": "backend",
+        "detalle": "src-tauri/src/services/\nintegrity, validation, desktop_entry, icons, launcher_script, copy, metadata"
+      }
+    },
+    {
+      "id": "store",
+      "position": {
+        "x": 350.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Store JSON (Rust)",
+        "categoria": "backend",
+        "detalle": "src-tauri/src/store/\nCarga atómica, backup .bak, schema versionado, recuperación ante corrupción"
+      }
+    },
+    {
+      "id": "platform",
+      "position": {
+        "x": 600.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Capa de plataforma (Rust)",
+        "categoria": "backend",
+        "detalle": "src-tauri/src/platform/\nLinux: set_executable\nFallback: no-op para otros SO"
+      }
+    },
+    {
+      "id": "fs",
+      "position": {
+        "x": 850.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Sistema de archivos",
+        "categoria": "infra",
+        "detalle": "AppImages, .desktop, scripts, iconos\n~/.local/share/applications, ~/.config/quicklink"
+      }
+    },
+    {
+      "id": "tauri",
+      "position": {
+        "x": 350.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Tauri 2 Runtime",
+        "categoria": "runtime",
+        "detalle": "tauri.conf.json, plugins (dialog)\nVentana, menú, ciclo de vida"
+      }
+    },
+    {
+      "id": "empaquetado",
+      "position": {
+        "x": 850.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Empaquetado y distribución",
+        "categoria": "infra",
+        "detalle": ".AppImage, .deb, .rpm\nscripts/postinstall-linux.sh, sync-version.mjs"
+      }
+    },
+    {
+      "id": "docs",
+      "position": {
+        "x": 850.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Documentación y decisiones",
+        "categoria": "docs",
+        "detalle": "docs/arquitectura.md, docs/decisiones/\n0001-tauri, 0002-react, 0003-linux, 0004-empaquetado"
+      }
+    },
+    {
+      "id": "design",
+      "position": {
+        "x": 100.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Design System (Kivora TC)",
+        "categoria": "design",
+        "detalle": ".devmaker/design-systems/kivora-tc.md\ntokens.css, tipografía, colores, movimiento"
+      }
+    },
+    {
+      "id": "planificacion",
+      "position": {
+        "x": 100.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Planificación y tareas",
+        "categoria": "process",
+        "detalle": ".devmaker/planificacion/\neliminar-buscador/ (plan, tareas, criterios)"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "frontend",
+      "target": "ipc",
+      "label": "llama wrappers tipados"
+    },
+    {
+      "id": "e2",
+      "source": "ipc",
+      "target": "commands",
+      "label": "Tauri invoke"
+    },
+    {
+      "id": "e3",
+      "source": "commands",
+      "target": "services",
+      "label": "delega lógica de dominio"
+    },
+    {
+      "id": "e4",
+      "source": "commands",
+      "target": "store",
+      "label": "lee/escribe registro JSON"
+    },
+    {
+      "id": "e5",
+      "source": "services",
+      "target": "platform",
+      "label": "set_executable (Linux)"
+    },
+    {
+      "id": "e6",
+      "source": "services",
+      "target": "fs",
+      "label": "escribe AppImages, .desktop, scripts"
+    },
+    {
+      "id": "e7",
+      "source": "store",
+      "target": "fs",
+      "label": "guarda quicklink-store.json + .bak"
+    },
+    {
+      "id": "e8",
+      "source": "tauri",
+      "target": "frontend",
+      "label": "ventana webview"
+    },
+    {
+      "id": "e9",
+      "source": "empaquetado",
+      "target": "fs",
+      "label": "instala en sistema"
+    },
+    {
+      "id": "e10",
+      "source": "design",
+      "target": "frontend",
+      "label": "aplica tokens.css"
+    },
+    {
+      "id": "e11",
+      "source": "planificacion",
+      "target": "frontend",
+      "label": "guía cambios (ej. eliminar buscador)"
+    }
+  ],
+  "actualizadoEn": "2026-12-07T16:03:51.205037711+00:00"
+}

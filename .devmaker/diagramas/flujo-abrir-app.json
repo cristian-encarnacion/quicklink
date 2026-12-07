@@ -1,0 +1,263 @@
+{
+  "id": "flujo-abrir-app",
+  "nombre": "Flujo: Abrir AppImage",
+  "descripcion": "Secuencia de open_app: búsqueda en el store, validación de rutas, verificación de checksum, regeneración del lanzador y fallback sin gio/FUSE.",
+  "nodes": [
+    {
+      "id": "usuario",
+      "type": "input",
+      "position": {
+        "x": 100.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Usuario",
+        "categoria": "actor",
+        "detalle": "Pulsa Abrir en una tarjeta"
+      }
+    },
+    {
+      "id": "applist",
+      "position": {
+        "x": 350.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "AppList (React)",
+        "categoria": "frontend",
+        "detalle": "src/app/AppList.tsx"
+      }
+    },
+    {
+      "id": "ipc",
+      "position": {
+        "x": 600.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "IPC: openApp(id)",
+        "categoria": "bridge",
+        "detalle": "src/lib/ipc.ts → invoke"
+      }
+    },
+    {
+      "id": "command",
+      "position": {
+        "x": 850.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Comando open_app",
+        "categoria": "backend",
+        "detalle": "src-tauri/src/commands/apps/open.rs"
+      }
+    },
+    {
+      "id": "store",
+      "position": {
+        "x": 850.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Store JSON",
+        "categoria": "data",
+        "detalle": "busca AppEntry por id"
+      }
+    },
+    {
+      "id": "paths",
+      "position": {
+        "x": 600.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "ensure_managed_path",
+        "categoria": "backend",
+        "detalle": "valida script, AppImage y .desktop"
+      }
+    },
+    {
+      "id": "integrity",
+      "position": {
+        "x": 600.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Verificar checksum",
+        "categoria": "service",
+        "detalle": "services/integrity.rs (SHA-256)"
+      }
+    },
+    {
+      "id": "script",
+      "position": {
+        "x": 350.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Reescribir script",
+        "categoria": "service",
+        "detalle": "services/launcher_script.rs"
+      }
+    },
+    {
+      "id": "desktop",
+      "position": {
+        "x": 350.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Regenerar .desktop",
+        "categoria": "service",
+        "detalle": "solo si falta StartupNotify"
+      }
+    },
+    {
+      "id": "launch",
+      "position": {
+        "x": 100.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "gio launch",
+        "categoria": "runtime",
+        "detalle": "lanza el .desktop administrado"
+      }
+    },
+    {
+      "id": "fallback",
+      "position": {
+        "x": 100.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Ejecutar script .sh",
+        "categoria": "runtime",
+        "detalle": "fallback si gio no existe; reintento sin FUSE"
+      }
+    },
+    {
+      "id": "error",
+      "position": {
+        "x": 850.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Error controlado",
+        "categoria": "process",
+        "detalle": "id inexistente, ruta inválida o checksum distinto"
+      }
+    },
+    {
+      "id": "result",
+      "position": {
+        "x": 600.0,
+        "y": 700.0
+      },
+      "data": {
+        "label": "Resultado en la UI",
+        "categoria": "frontend",
+        "detalle": "app lanzada o mensaje de error"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "usuario",
+      "target": "applist",
+      "label": "clic Abrir"
+    },
+    {
+      "id": "e2",
+      "source": "applist",
+      "target": "ipc",
+      "label": "openApp(id)"
+    },
+    {
+      "id": "e3",
+      "source": "ipc",
+      "target": "command",
+      "label": "invoke"
+    },
+    {
+      "id": "e4",
+      "source": "command",
+      "target": "store",
+      "label": "busca por id"
+    },
+    {
+      "id": "e5",
+      "source": "command",
+      "target": "paths",
+      "label": "valida rutas administradas"
+    },
+    {
+      "id": "e6",
+      "source": "paths",
+      "target": "integrity",
+      "label": "si hay checksum"
+    },
+    {
+      "id": "e7",
+      "source": "integrity",
+      "target": "script",
+      "label": "checksum válido"
+    },
+    {
+      "id": "e8",
+      "source": "script",
+      "target": "desktop",
+      "label": "regenera si es legacy"
+    },
+    {
+      "id": "e9",
+      "source": "desktop",
+      "target": "launch",
+      "label": "lanza .desktop"
+    },
+    {
+      "id": "e10",
+      "source": "launch",
+      "target": "fallback",
+      "label": "si gio no está disponible"
+    },
+    {
+      "id": "e11",
+      "source": "store",
+      "target": "error",
+      "label": "id inexistente"
+    },
+    {
+      "id": "e12",
+      "source": "paths",
+      "target": "error",
+      "label": "ruta fuera del directorio"
+    },
+    {
+      "id": "e13",
+      "source": "integrity",
+      "target": "error",
+      "label": "checksum inválido"
+    },
+    {
+      "id": "e14",
+      "source": "launch",
+      "target": "result",
+      "label": "proceso lanzado"
+    },
+    {
+      "id": "e15",
+      "source": "fallback",
+      "target": "result",
+      "label": "proceso lanzado"
+    },
+    {
+      "id": "e16",
+      "source": "error",
+      "target": "result",
+      "label": "error mostrado"
+    }
+  ],
+  "actualizadoEn": "2026-12-07T16:12:04.691097312+00:00"
+}

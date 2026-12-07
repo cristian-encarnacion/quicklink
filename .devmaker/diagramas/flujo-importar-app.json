@@ -1,0 +1,251 @@
+{
+  "id": "flujo-importar-app",
+  "nombre": "Flujo: Importar AppImage",
+  "descripcion": "Secuencia de import_app: validación, checksum, copia administrada, extracción de metadatos, generación de .desktop/script/ícono y registro en el store.",
+  "nodes": [
+    {
+      "id": "usuario",
+      "type": "input",
+      "position": {
+        "x": 100.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Usuario",
+        "categoria": "actor",
+        "detalle": "Selecciona un archivo .AppImage"
+      }
+    },
+    {
+      "id": "appheader",
+      "position": {
+        "x": 350.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "AppHeader (React)",
+        "categoria": "frontend",
+        "detalle": "Botón Importar → pickAppImage"
+      }
+    },
+    {
+      "id": "ipc",
+      "position": {
+        "x": 600.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "IPC: import_app",
+        "categoria": "bridge",
+        "detalle": "src/lib/ipc.ts → invoke"
+      }
+    },
+    {
+      "id": "command",
+      "position": {
+        "x": 600.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Comando import_app",
+        "categoria": "backend",
+        "detalle": "commands/apps/import.rs; genera id app-<nanos>"
+      }
+    },
+    {
+      "id": "validation",
+      "position": {
+        "x": 850.0,
+        "y": 100.0
+      },
+      "data": {
+        "label": "Validación",
+        "categoria": "service",
+        "detalle": "existe el archivo y extensión .AppImage"
+      }
+    },
+    {
+      "id": "integrity",
+      "position": {
+        "x": 850.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Integridad",
+        "categoria": "service",
+        "detalle": "SHA-256 del archivo origen (integrity.rs)"
+      }
+    },
+    {
+      "id": "copy",
+      "position": {
+        "x": 600.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Copia administrada",
+        "categoria": "service",
+        "detalle": "~/Applications/<id>.AppImage (copy.rs)"
+      }
+    },
+    {
+      "id": "metadata",
+      "position": {
+        "x": 350.0,
+        "y": 500.0
+      },
+      "data": {
+        "label": "Metadatos",
+        "categoria": "service",
+        "detalle": "nombre, versión, ícono, StartupWMClass (metadata.rs)"
+      }
+    },
+    {
+      "id": "install",
+      "position": {
+        "x": 100.0,
+        "y": 300.0
+      },
+      "data": {
+        "label": "Acceso y lanzador",
+        "categoria": "service",
+        "detalle": "ícono, script .sh y quicklink-<id>.desktop"
+      }
+    },
+    {
+      "id": "store",
+      "position": {
+        "x": 350.0,
+        "y": 700.0
+      },
+      "data": {
+        "label": "Store JSON",
+        "categoria": "data",
+        "detalle": "load + push AppEntry + save (atómico y .bak)"
+      }
+    },
+    {
+      "id": "fs",
+      "position": {
+        "x": 100.0,
+        "y": 700.0
+      },
+      "data": {
+        "label": "Archivos administrados",
+        "categoria": "infra",
+        "detalle": "AppImage, ícono, script y .desktop en rutas gestionadas"
+      }
+    },
+    {
+      "id": "result",
+      "position": {
+        "x": 600.0,
+        "y": 700.0
+      },
+      "data": {
+        "label": "Resultado en la UI",
+        "categoria": "frontend",
+        "detalle": "AppEntry devuelta; lista recargada y aviso"
+      }
+    },
+    {
+      "id": "error",
+      "position": {
+        "x": 850.0,
+        "y": 700.0
+      },
+      "data": {
+        "label": "Error controlado",
+        "categoria": "process",
+        "detalle": "archivo inexistente, extensión no válida o fallo de IO"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "usuario",
+      "target": "appheader",
+      "label": "clic Importar"
+    },
+    {
+      "id": "e2",
+      "source": "appheader",
+      "target": "ipc",
+      "label": "importApp(ruta)"
+    },
+    {
+      "id": "e3",
+      "source": "ipc",
+      "target": "command",
+      "label": "invoke"
+    },
+    {
+      "id": "e4",
+      "source": "command",
+      "target": "validation",
+      "label": "valida origen"
+    },
+    {
+      "id": "e5",
+      "source": "validation",
+      "target": "integrity",
+      "label": "válido"
+    },
+    {
+      "id": "e6",
+      "source": "integrity",
+      "target": "copy",
+      "label": "SHA-256 calculado"
+    },
+    {
+      "id": "e7",
+      "source": "copy",
+      "target": "metadata",
+      "label": "copia en ~/Applications"
+    },
+    {
+      "id": "e8",
+      "source": "metadata",
+      "target": "install",
+      "label": "metadatos extraídos"
+    },
+    {
+      "id": "e9",
+      "source": "install",
+      "target": "fs",
+      "label": "escribe ícono, script y .desktop"
+    },
+    {
+      "id": "e10",
+      "source": "install",
+      "target": "store",
+      "label": "registra AppEntry"
+    },
+    {
+      "id": "e11",
+      "source": "store",
+      "target": "fs",
+      "label": "guarda quicklink-store.json"
+    },
+    {
+      "id": "e12",
+      "source": "store",
+      "target": "result",
+      "label": "devuelve AppEntry"
+    },
+    {
+      "id": "e13",
+      "source": "validation",
+      "target": "error",
+      "label": "inválido"
+    },
+    {
+      "id": "e14",
+      "source": "copy",
+      "target": "error",
+      "label": "fallo de copia"
+    }
+  ],
+  "actualizadoEn": "2026-12-07T16:13:12.094397195+00:00"
+}
