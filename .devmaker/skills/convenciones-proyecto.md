@@ -68,7 +68,7 @@ La regla `Archivo .gitignore` sigue siendo la dueña. Al crear o revisar uno:
 
 ## Docker
 
-Obligatorio cuando el proyecto tiene API, base de datos, workers o servicios que deban reproducirse igual en local y en producción. No es obligatorio en sitios estáticos ni en apps de escritorio que no empaqueten servicios.
+La regla `Docker` decide cuándo es obligatorio; esta sección y la referencia final explican cómo cumplirlo. En resumen: cuando el proyecto tiene API, base de datos, workers o servicios que deban reproducirse igual en local y en producción. No es obligatorio en sitios estáticos ni en apps de escritorio que no empaqueten servicios.
 
 - Un servicio por contenedor. No meter la aplicación y la base de datos en la misma imagen.
 - Imagen base fijada por versión, nunca `latest`.
