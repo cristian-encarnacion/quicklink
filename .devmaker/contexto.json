@@ -1,0 +1,22 @@
+{
+  "designSystemHabilitado": true,
+  "skillsHabilitadas": true,
+  "reglasHabilitadas": true,
+  "designSystemsDeshabilitados": [
+    "monocromo-tecnico.md",
+    "sistema-de-diseno-oscuro.md"
+  ],
+  "skillsDeshabilitadas": [
+    "backend.md",
+    "base-de-datos.md",
+    "ia.md",
+    "movil.md",
+    "offline-first.md",
+    "privacidad-datos.md",
+    "redaccion.md",
+    "romper-sistema.md"
+  ],
+  "reglasDeshabilitadas": [
+    "docker.md"
+  ]
+}
