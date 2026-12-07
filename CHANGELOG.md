@@ -2,6 +2,16 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
+## [Sin publicar]
+
+### Cambiado
+
+- CodeRabbit vuelve a revisar automáticamente al abrir el pull request y en cada push, sin depender de un job de CI.
+
+### Eliminado
+
+- El workflow de GitHub Actions: las comprobaciones de tipos, pruebas, formato y empaquetado se ejecutan en local antes de publicar.
+
 ## [1.2.2] - 2026-12-06
 
 ### Cambiado

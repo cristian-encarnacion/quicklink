@@ -50,6 +50,8 @@ Si tu cambio afecta al comportamiento, rutas, comandos o empaquetado, actualiza:
 - Backend: `cd src-tauri && cargo test`
 - Formato: `cd src-tauri && cargo fmt --check`
 
+No hay CI: ejecuta estas comprobaciones en local antes de abrir el pull request.
+
 ### 5. Commit y pull request
 
 ```bash

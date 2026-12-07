@@ -106,6 +106,8 @@ npm run build
 cd src-tauri && cargo test
 ```
 
+No hay CI: ejecuta estas comprobaciones en local antes de abrir un pull request.
+
 Generar los tres paquetes:
 
 ```bash

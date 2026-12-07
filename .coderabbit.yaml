@@ -1,4 +1,6 @@
 reviews:
   auto_review:
-    enabled: false
-  review_status: false
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+  review_status: true
