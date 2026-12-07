@@ -11,12 +11,12 @@ y pide. Las decisiones de diseño están en [docs/decisiones/](decisiones/).
 |---|---|
 | `src/main.tsx` | Arranque de React y carga de tokens de estilo. |
 | `src/app/App.tsx` | Estado y flujos de la pantalla; compone los componentes y llama a `ipc.ts`. |
-| `src/app/AppHeader.tsx` | Cabecera: buscador, botón Importar y creación de categorías. |
+| `src/app/AppHeader.tsx` | Cabecera: botón Importar y creación de categorías. |
 | `src/app/AppList.tsx` | Lista de aplicaciones con sus acciones (abrir, editar, actualizar, eliminar). |
 | `src/app/CategoryBar.tsx` | Chips para filtrar por categoría. |
 | `src/app/EditAppModal.tsx` | Diálogo de edición: nombre, categoría, historial e ícono. |
 | `src/app/CreateCategoryModal.tsx` | Diálogo para crear una categoría. |
-| `src/app/filterApps.ts` | Filtrado y agregación de categorías como funciones puras. |
+| `src/app/filterApps.ts` | Filtrado por categoría y agregación de categorías como funciones puras. |
 | `src/app/types.ts` | Tipos compartidos de la interfaz (`EditState`). |
 | `src/app/TitleBar.tsx` | Barra de título propia: arrastre de ventana, tema, selector de idioma y controles de ventana. |
 | `src/app/useWindowFocus.ts` | Detecta si la ventana tiene el foco del sistema. |
@@ -123,9 +123,9 @@ La interfaz combina las categorías asignadas a las apps con las guardadas en
 `StoreData.categorias`, y filtra en memoria. Las categorías nuevas sobreviven a
 reinicios aunque todavía no estén asignadas a ninguna aplicación.
 
-### Buscar y filtrar
+### Filtrar por categoría
 
-El buscador y los chips de categoría se resuelven con las funciones puras de
+Los chips de categoría se resuelven con las funciones puras de
 `src/app/filterApps.ts` sobre la lista que devuelve `list_apps`. No hay consulta
 adicional al backend.
 

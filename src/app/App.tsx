@@ -41,7 +41,6 @@ export function App() {
   const [savingEdit, setSavingEdit] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [newCategoryValue, setNewCategoryValue] = useState("");
   const [showCategoryModal, setShowCategoryModal] = useState(false);
@@ -64,7 +63,7 @@ export function App() {
   };
 
   const allCategorias = collectCategories(apps, userCategories);
-  const filteredApps = filterApps(apps, search, selectedCategory);
+  const filteredApps = filterApps(apps, selectedCategory);
   const canCreateCategory =
     newCategoryValue.trim().length > 0 &&
     !categoryExists(allCategorias, newCategoryValue);
@@ -205,9 +204,7 @@ export function App() {
       <main className="app-main">
         <AppHeader
           lang={lang}
-          search={search}
           importing={importing}
-          onSearchChange={setSearch}
           onImport={() => void handleImport()}
           onCreateCategory={() => setShowCategoryModal(true)}
         />
@@ -230,7 +227,6 @@ export function App() {
         <AppList
           lang={lang}
           apps={filteredApps}
-          search={search}
           openingId={openingId}
           updatingId={updatingId}
           deletingId={deletingId}

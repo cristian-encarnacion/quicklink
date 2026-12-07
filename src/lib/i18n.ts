@@ -12,8 +12,6 @@ export const translations: Record<Lang, Record<string, string>> = {
     // App header
     importar: "Importar",
     "importando": "Importando…",
-    "buscar-placeholder": "Buscar por nombre o versión",
-    "buscar-aria": "Buscar aplicaciones",
     // Category bar
     todas: "Todas",
     "filtrar-todas": "Filtrar por todas las categorías",
@@ -26,7 +24,6 @@ export const translations: Record<Lang, Record<string, string>> = {
     "crear-categoria": "Crear categoría",
     // Empty states
     "no-apps": "No hay aplicaciones importadas todavía.",
-    "no-results": 'No se encontraron aplicaciones con "{busqueda}".',
     // App card actions
     "actualizar-version": "Actualizar versión de {app}",
     "actualizar": "Actualizar",
@@ -78,8 +75,6 @@ export const translations: Record<Lang, Record<string, string>> = {
     // App header
     importar: "Import",
     "importando": "Importing…",
-    "buscar-placeholder": "Search by name or version",
-    "buscar-aria": "Search applications",
     // Category bar
     todas: "All",
     "filtrar-todas": "Filter by all categories",
@@ -92,7 +87,6 @@ export const translations: Record<Lang, Record<string, string>> = {
     "crear-categoria": "Create category",
     // Empty states
     "no-apps": "No applications imported yet.",
-    "no-results": 'No applications found with "{busqueda}".',
     // App card actions
     "actualizar-version": "Update version of {app}",
     "actualizar": "Update",

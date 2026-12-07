@@ -1,23 +1,13 @@
 import type { AppEntry } from "../lib/ipc";
 
-/// Filtra por texto (nombre, versión o categoría) y por categoría seleccionada.
-/// El filtrado se hace en memoria sobre la lista que devuelve el backend.
+/// Filtra por categoría seleccionada. El filtrado se hace en memoria sobre la
+/// lista que devuelve el backend.
 export function filterApps(
   apps: AppEntry[],
-  search: string,
   selectedCategory: string | null,
 ): AppEntry[] {
-  const term = search.trim().toLowerCase();
-  return apps.filter((app) => {
-    const matchesSearch =
-      term === "" ||
-      app.name.toLowerCase().includes(term) ||
-      (app.version?.toLowerCase().includes(term) ?? false) ||
-      app.categorias.some((category) => category.toLowerCase().includes(term));
-    const matchesCategory =
-      !selectedCategory || app.categorias.includes(selectedCategory);
-    return matchesSearch && matchesCategory;
-  });
+  if (!selectedCategory) return apps;
+  return apps.filter((app) => app.categorias.includes(selectedCategory));
 }
 
 /// Une las categorías asignadas a aplicaciones con las creadas por el usuario,

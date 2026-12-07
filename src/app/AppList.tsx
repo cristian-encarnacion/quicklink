@@ -4,7 +4,6 @@ import { t, type Lang } from "../lib/i18n";
 type AppListProps = {
   lang: Lang;
   apps: AppEntry[];
-  search: string;
   openingId: string | null;
   updatingId: string | null;
   deletingId: string | null;
@@ -17,7 +16,6 @@ type AppListProps = {
 export function AppList({
   lang,
   apps,
-  search,
   openingId,
   updatingId,
   deletingId,
@@ -27,11 +25,7 @@ export function AppList({
   onDelete,
 }: AppListProps) {
   if (apps.length === 0) {
-    return (
-      <p className="app-empty">
-        {search ? t(lang, "no-results", { busqueda: search }) : t(lang, "no-apps")}
-      </p>
-    );
+    return <p className="app-empty">{t(lang, "no-apps")}</p>;
   }
 
   return (
