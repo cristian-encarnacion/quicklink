@@ -1,0 +1,40 @@
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+coverage/
+src-tauri/target/
+src-tauri/gen/
+
+# Entorno y secretos
+.env
+.env.local
+.env.*.local
+
+# Agentes
+.aistudio/
+.opencode/
+.claude/
+
+# Sistemas operativos
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Paquetes generados
+*.rpm
+*.deb
+*.AppImage
